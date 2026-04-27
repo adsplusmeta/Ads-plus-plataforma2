@@ -2089,10 +2089,6 @@
         <div class="acct-dropdown" id="portfolioDropdown">
           <div style="padding:10px 14px 6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim)">Portafolio Comercial</div>
           <div id="portfolioList"></div>
-          <div style="padding:8px 14px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px">
-            <button onclick="selectAllPortfolios()" style="font-size:11px;color:var(--accent);background:none;border:none;cursor:pointer;padding:2px 4px">Todos</button>
-            <button onclick="clearPortfolios()" style="font-size:11px;color:var(--text-muted);background:none;border:none;cursor:pointer;padding:2px 4px">Ninguno</button>
-          </div>
         </div>
       </div>
 
@@ -2108,10 +2104,6 @@
         <div class="acct-dropdown" id="accountDropdown">
           <div style="padding:10px 14px 6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim)">Cuenta Publicitaria</div>
           <div id="accountList"></div>
-          <div style="padding:8px 14px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px">
-            <button onclick="selectAllAccounts()" style="font-size:11px;color:var(--accent);background:none;border:none;cursor:pointer;padding:2px 4px">Todas</button>
-            <button onclick="clearAccounts()" style="font-size:11px;color:var(--text-muted);background:none;border:none;cursor:pointer;padding:2px 4px">Ninguna</button>
-          </div>
         </div>
       </div>
 
@@ -2473,7 +2465,7 @@
                       <li>Ve a <strong>Meta Business Suite</strong> → Configuración → Usuarios del sistema</li>
                       <li>Crea un usuario del sistema con acceso a tu cuenta publicitaria</li>
                       <li>Genera un token con permisos: <code>ads_read</code> y <code>read_insights</code></li>
-                      <li>Copia el token y tu Ad Account ID y pégalos abajo</li>
+                      <li>Copia el token y pégalo abajo</li>
                     </ol>
                   </div>
 
@@ -2494,12 +2486,6 @@
                     <label class="meta-field-label">Access Token</label>
                     <input class="meta-field-input" id="metaTokenInput" type="password" placeholder="EAABwzLixnjYBO...">
                     <div class="meta-field-hint">Token de usuario del sistema — no expira si lo generas desde Business Manager</div>
-                  </div>
-
-                  <div class="meta-field">
-                    <label class="meta-field-label">Ad Account ID</label>
-                    <input class="meta-field-input" id="metaAdAccountInput" type="text" placeholder="act_123456789">
-                    <div class="meta-field-hint">Formato: <code>act_</code> seguido del ID numérico de tu cuenta publicitaria</div>
                   </div>
 
                   <button class="meta-connect-btn" id="metaConnectBtn" onclick="connectMetaAds(event)">
@@ -3475,15 +3461,12 @@ function resetMetricCards() {
 }
 
 async function updateAccountMetrics() {
-  // Do nothing until user has made a selection
   if (acctState.portfolios.size === 0 || acctState.accounts.size === 0) {
     resetMetricCards();
-    if (resultTypeState.active.size === 0) updateMainChart();
+    updateMainChart();
     return;
   }
 
-  // Force 'inversion' as the default result type to show real spend data on the graph
-  // This automatically syncs with the calendar and matches the Ads Manager total
   if (resultTypeState.active.size === 0) {
     resultTypeState.active.add('inversion');
     updateResultTypeDropdownUI();
@@ -3493,215 +3476,84 @@ async function updateAccountMetrics() {
   acctLoadingMetrics = true;
 
   try {
-  const start = cal.selStart || new Date();
-  const end   = cal.selEnd   || start;
-  const visible = getVisibleAccounts();
+    const start = cal.selStart || new Date();
+    const end   = cal.selEnd   || start;
+    const since = start.toISOString().slice(0, 10);
+    const until = end.toISOString().slice(0, 10);
 
-  const since = start.toISOString().slice(0, 10);
-  const until = end.toISOString().slice(0, 10);
-  const cacheKey = since + '_' + until;
+    // Get the single selected account
+    const visible = getVisibleAccounts();
+    const selectedAccount = visible[0];
 
-  // Fetch real Meta spend using the proven connected account (metaAPI.adAccountId)
-  // Only if at least one real Meta account is selected in the account selector
-  let meta = 0, google = 0, tiktok = 0;
-  const hasRealMeta = visible.some(a => a.isReal && a.platform === 'meta');
+    let meta = 0, google = 0, tiktok = 0;
 
-  if (hasRealMeta && metaAPI) {
-    // Iterate over every selected real Meta account and sum their individual spend
-    const realMetaAccounts = visible.filter(a => a.isReal && a.platform === 'meta');
-    const elTotal = document.getElementById('totalInv');
-    if (!metaAPI._spendCache) metaAPI._spendCache = {};
-
-    const spendPromises = realMetaAccounts.map(async (acct) => {
-      const acctCacheKey = acct.id + '_' + cacheKey;
-      if (metaAPI._spendCache[acctCacheKey] !== undefined) {
-        return metaAPI._spendCache[acctCacheKey];
+    if (selectedAccount && selectedAccount.isReal && selectedAccount.platform === 'meta' && metaAPI) {
+      if (!metaAPI._spendCache) metaAPI._spendCache = {};
+      const cacheKey = selectedAccount.id + '_' + since + '_' + until;
+      const elTotal = document.getElementById('totalInv');
+      if (metaAPI._spendCache[cacheKey] !== undefined) {
+        meta = metaAPI._spendCache[cacheKey];
+      } else {
+        if (elTotal) elTotal.innerHTML = '<span style="opacity:.4;font-size:16px">Cargando…</span>';
+        try {
+          meta = await metaAPI.getAccountSpendNonDeleted(selectedAccount.id, since, until);
+          metaAPI._spendCache[cacheKey] = meta;
+        } catch(err) {
+          console.warn('[Meta spend]', err.message);
+          showToast('warning', '⚠️', 'Error al cargar inversión: ' + err.message);
+        }
       }
-      if (elTotal) elTotal.innerHTML = '<span style="opacity:.4;font-size:16px">Cargando…</span>';
-      try {
-        const spend = await metaAPI.getAccountSpendNonDeleted(acct.id, since, until);
-        metaAPI._spendCache[acctCacheKey] = spend;
-        return spend;
-      } catch(err) {
-        console.warn('[Meta spend]', acct.id, err.message);
-        showToast('warning', '⚠️', 'Error al cargar inversión Meta (' + acct.name + '): ' + err.message);
-        return 0;
-      }
+    } else if (selectedAccount && !selectedAccount.isReal) {
+      const s = sumSpendInRange(selectedAccount, start, end);
+      if (selectedAccount.platform === 'meta')   meta   = s;
+      if (selectedAccount.platform === 'google') google = s;
+      if (selectedAccount.platform === 'tiktok') tiktok = s;
+    }
+
+    const total = meta + google + tiktok;
+    const fmt = v => '$' + v.toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    const fmtDays = (s, e) => { const d = Math.round((e - s) / 86400000) + 1; return d === 1 ? '1 día' : d + ' días'; };
+    const days = fmtDays(start, end);
+
+    const elTotal  = document.getElementById('totalInv');
+    const elMeta   = document.getElementById('metaInv');
+    const elGoogle = document.getElementById('googleInv');
+    const elTiktok = document.getElementById('tiktokInv');
+    const elSub    = document.getElementById('totalInvSub');
+    const elMetaSub   = document.getElementById('metaInvSub');
+    const elGoogSub   = document.getElementById('googleInvSub');
+    const elTiktokSub = document.getElementById('tiktokInvSub');
+
+    if (elTotal)  elTotal.textContent  = fmt(total);
+    if (elMeta)   elMeta.textContent   = fmt(meta);
+    if (elGoogle) elGoogle.textContent = fmt(google);
+    if (elTiktok) elTiktok.textContent = fmt(tiktok);
+
+    if (elSub) { elSub.textContent = `1 cuenta · ${days}`; elSub.style.color = 'var(--success)'; }
+    const dot = v => v > 0 ? 'var(--success)' : 'var(--text-dim)';
+    if (elMetaSub)   { elMetaSub.textContent   = meta   > 0 ? days : 'Sin inversión'; elMetaSub.style.color   = dot(meta);   }
+    if (elGoogSub)   { elGoogSub.textContent   = google > 0 ? days : 'Sin inversión'; elGoogSub.style.color   = dot(google); }
+    if (elTiktokSub) { elTiktokSub.textContent = tiktok > 0 ? days : 'Sin inversión'; elTiktokSub.style.color = dot(tiktok); }
+
+    ['meta','google','tiktok'].forEach(pl => {
+      const isConnected = CONNECTED[pl];
+      const card = document.getElementById('card' + pl.charAt(0).toUpperCase() + pl.slice(1));
+      const dot2 = document.getElementById('dot'  + pl.charAt(0).toUpperCase() + pl.slice(1));
+      if (card) card.classList.toggle('disconnected-card', !isConnected);
+      if (dot2) { dot2.className = 'status-dot ' + (isConnected ? 'connected' : 'disconnected'); dot2.title = isConnected ? 'Activo' : 'No conectado'; }
     });
 
-    const spends = await Promise.all(spendPromises);
-    meta = spends.reduce((sum, s) => sum + s, 0);
-  } else if (!hasRealMeta) {
-    // No real accounts — use demo daily map
-    visible.forEach(a => {
-      const s = sumSpendInRange(a, start, end);
-      if (a.platform === 'meta')   meta   += s;
-      if (a.platform === 'google') google += s;
-      if (a.platform === 'tiktok') tiktok += s;
-    });
-  }
-
-  const total = meta + google + tiktok;
-
-  const fmt = v => '$' + v.toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-
-  const elTotal  = document.getElementById('totalInv');
-  const elMeta   = document.getElementById('metaInv');
-  const elGoogle = document.getElementById('googleInv');
-  const elTiktok = document.getElementById('tiktokInv');
-  const elSub    = document.getElementById('totalInvSub');
-
-  if (elTotal)  elTotal.textContent  = fmt(total);
-  if (elMeta)   elMeta.textContent   = fmt(meta);
-  if (elGoogle) elGoogle.textContent = fmt(google);
-  if (elTiktok) elTiktok.textContent = fmt(tiktok);
-
-  // sub-labels for platform cards
-  const fmtDays = (s, e) => {
-    const ms = e - s;
-    const d  = Math.round(ms / 86400000) + 1;
-    return d === 1 ? '1 día' : d + ' días';
-  };
-  const days = fmtDays(start, end);
-
-  const elMetaSub   = document.getElementById('metaInvSub');
-  const elGoogSub   = document.getElementById('googleInvSub');
-  const elTiktokSub = document.getElementById('tiktokInvSub');
-
-  const hasAccts = visible.length > 0;
-  const nothingSelected = acctState.portfolios.size === 0;
-  if (elSub) {
-    elSub.textContent = nothingSelected
-      ? 'Selecciona una cuenta publicitaria'
-      : hasAccts
-        ? `${visible.length} cuenta${visible.length > 1 ? 's' : ''} · ${days}`
-        : 'Ninguna cuenta seleccionada';
-    elSub.style.color = hasAccts ? 'var(--success)' : 'var(--text-dim)';
-  }
-  const dot = (v) => v > 0 ? 'var(--success)' : 'var(--text-dim)';
-  const noSelMsg = 'Selecciona una cuenta';
-  if (elMetaSub)   { elMetaSub.textContent   = nothingSelected ? noSelMsg : meta   > 0 ? days : 'Sin inversión'; elMetaSub.style.color   = nothingSelected ? 'var(--text-dim)' : dot(meta);   }
-  if (elGoogSub)   { elGoogSub.textContent   = nothingSelected ? noSelMsg : google > 0 ? days : 'Sin inversión'; elGoogSub.style.color   = nothingSelected ? 'var(--text-dim)' : dot(google); }
-  if (elTiktokSub) { elTiktokSub.textContent = nothingSelected ? noSelMsg : tiktok > 0 ? days : 'Sin inversión'; elTiktokSub.style.color = nothingSelected ? 'var(--text-dim)' : dot(tiktok); }
-
-  // Connected state: show card as active if connected in config
-  ['meta','google','tiktok'].forEach(pl => {
-    const isConnected = CONNECTED[pl];
-    const card  = document.getElementById('card' + pl.charAt(0).toUpperCase() + pl.slice(1));
-    const dot2  = document.getElementById('dot'  + pl.charAt(0).toUpperCase() + pl.slice(1));
-    if (card) card.classList.toggle('disconnected-card', !isConnected);
-    if (dot2) { 
-      dot2.className = 'status-dot ' + (isConnected ? 'connected' : 'disconnected'); 
-      dot2.title = isConnected ? 'Activo' : 'No conectado'; 
+    const el = document.getElementById('acctBarSummary');
+    if (el) {
+      if (total > 0) el.innerHTML = `<span style="color:var(--accent);font-weight:600">${fmt(total)}</span> en el periodo`;
+      else el.textContent = '';
     }
-  });
-
-  // Update summary badge
-  const el = document.getElementById('acctBarSummary');
-  if (el) {
-    if (total > 0) {
-      el.innerHTML = `<span style="color:var(--accent);font-weight:600">${fmt(total)}</span> en el periodo`;
-    } else {
-      el.textContent = '';
-    }
-  }
   } finally {
     acctLoadingMetrics = false;
-    if (resultTypeState.active.size === 0) updateMainChart();
   }
-  // Sync chart data for newly selected accounts (non-blocking)
-  syncChartDataForSelectedAccounts();
-}
 
-// ── Sync chart data for selected real Meta accounts ───
-async function syncChartDataForSelectedAccounts() {
-  if (!metaAPI) return;
-  const visible = getVisibleAccounts();
-  const realMeta = visible.filter(a => a.isReal && a.platform === 'meta');
-
-  if (realMeta.length === 0) return;
-
-  try {
-    // Fetch daily insights for all selected accounts in parallel
-    const allDailyResults = await Promise.allSettled(
-      realMeta.map(a => metaAPI.getDailyInsights(30, a.id))
-    );
-
-    // Build a date-keyed map to aggregate across accounts
-    const dateMap = {};
-    allDailyResults.forEach(res => {
-      if (res.status !== 'fulfilled') return;
-      (res.value.data || []).forEach(d => {
-        if (!dateMap[d.date_start]) {
-          dateMap[d.date_start] = { spend:0, impressions:0, clicks:0, conversions:0, revenue:0 };
-        }
-        const entry = dateMap[d.date_start];
-        entry.spend       += parseFloat(d.spend || 0);
-        entry.impressions += parseInt(d.impressions || 0);
-        entry.clicks      += parseInt(d.clicks || 0);
-        entry.conversions += metaGetConversions(d.actions);
-        entry.revenue     += metaGetRevenue(d.action_values);
-      });
-    });
-
-    const dates = Object.keys(dateMap).sort().slice(-13);
-    if (dates.length === 0) return;
-
-    const pad13 = arr => { while (arr.length < 13) arr.unshift(arr[0] ?? 0); return arr.slice(-13); };
-    const MONTHS_ES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-
-    const newDays = dates.map(d => {
-      const dt = new Date(d + 'T00:00:00');
-      return dt.getDate() + ' ' + MONTHS_ES[dt.getMonth()];
-    });
-    DAYS.splice(0, DAYS.length, ...newDays);
-
-    DATA.meta.inversion    = pad13(dates.map(d => Math.round(dateMap[d].spend)));
-    DATA.meta.impresiones  = pad13(dates.map(d => dateMap[d].impressions));
-    DATA.meta.clics        = pad13(dates.map(d => dateMap[d].clicks));
-    DATA.meta.conversiones = pad13(dates.map(d => dateMap[d].conversions));
-    DATA.meta.ctr          = pad13(dates.map(d => {
-      const imp = dateMap[d].impressions;
-      return imp > 0 ? parseFloat((dateMap[d].clicks / imp * 100).toFixed(2)) : 0;
-    }));
-    DATA.meta.roas = pad13(dates.map(d => {
-      const sp = dateMap[d].spend;
-      return sp > 0 ? parseFloat((dateMap[d].revenue / sp).toFixed(2)) : 0;
-    }));
-
-    recalcGeneral();
-
-    // Fetch campaigns/adsets/ads for selected accounts in parallel and merge
-    const [campResults, adsetResults, adResults] = await Promise.all([
-      Promise.allSettled(realMeta.map(a => metaAPI.getCampaigns(a.id))),
-      Promise.allSettled(realMeta.map(a => metaAPI.getAdSets(a.id))),
-      Promise.allSettled(realMeta.map(a => metaAPI.getAds(a.id)))
-    ]);
-
-    const mergeRows = (results) => results
-      .filter(r => r.status === 'fulfilled')
-      .flatMap(r => (r.value.data || []).map(metaMapTableRow))
-      .slice(0, 8);
-
-    TABLE_DATA.meta.campaign = mergeRows(campResults);
-    TABLE_DATA.meta.adset    = mergeRows(adsetResults);
-    TABLE_DATA.meta.ad       = mergeRows(adResults);
-
-    // Refresh charts
-    if (mainChart) { mainChart.data.labels = [...DAYS]; mainChart.data.datasets = buildMainDatasets(); mainChart.update(); }
-    if (donutChart) {
-      donutChart.data.datasets[0].data = [
-        DATA.meta.inversion.reduce((a,b)=>a+b,0),
-        DATA.google.inversion.reduce((a,b)=>a+b,0),
-        DATA.tiktok.inversion.reduce((a,b)=>a+b,0)
-      ];
-      donutChart.update();
-    }
-    if (state.tablePlatform === 'meta') renderTable();
-
-  } catch (err) {
-    console.warn('[Chart sync]', err.message);
-  }
+  // Sync chart with the selected account and date range
+  loadResultTypeData();
 }
 
 // ── Render portfolio & account lists ──────────────────
@@ -3758,48 +3610,45 @@ function renderAccountList() {
 function updatePortfolioBtnLabel() {
   const el = document.getElementById('portfolioBtnLabel');
   if (!el) return;
-  const n = acctState.portfolios.size;
+  const pf = PORTFOLIOS.find(p => acctState.portfolios.has(p.id));
   const isDemo = PORTFOLIOS.every(p => p.isDemo);
   const suffix = isDemo ? ' (demo)' : '';
-  el.textContent = n === 0 ? 'Seleccionar portafolio'
-    : n === PORTFOLIOS.length ? 'Todos los portafolios' + suffix
-    : n === 1 ? (PORTFOLIOS.find(p => acctState.portfolios.has(p.id))?.name || '1 portafolio') + suffix
-    : n + ' portafolios' + suffix;
+  el.textContent = pf ? pf.name + suffix : 'Seleccionar portafolio';
 }
 
 function updateAccountBtnLabel() {
   const el = document.getElementById('accountBtnLabel');
   if (!el) return;
   const allAccts = PORTFOLIOS.filter(p => acctState.portfolios.has(p.id)).flatMap(p => p.accounts);
-  const selCount = allAccts.filter(a => acctState.accounts.has(a.id)).length;
-  el.textContent = selCount === 0 ? 'Seleccionar cuenta'
-    : selCount === allAccts.length ? 'Todas las cuentas'
-    : selCount + ' cuenta' + (selCount > 1 ? 's' : '');
+  const selected = allAccts.find(a => acctState.accounts.has(a.id));
+  el.textContent = selected ? selected.name : 'Seleccionar cuenta';
 }
 
 function togglePortfolio(pfId) {
+  // Single-select: clear everything and select only the clicked portfolio
+  acctState.portfolios.clear();
+  acctState.accounts.clear();
+
   if (acctState.portfolios.has(pfId)) {
-    acctState.portfolios.delete(pfId);
-    // deselect its accounts
-    const pf = PORTFOLIOS.find(p => p.id === pfId);
-    if (pf) pf.accounts.forEach(a => acctState.accounts.delete(a.id));
+    // Was already selected → deselect (leave empty)
   } else {
     acctState.portfolios.add(pfId);
-    // auto-select its accounts
+    // Auto-select first account of the portfolio
     const pf = PORTFOLIOS.find(p => p.id === pfId);
-    if (pf) pf.accounts.forEach(a => acctState.accounts.add(a.id));
+    if (pf && pf.accounts.length > 0) {
+      acctState.accounts.add(pf.accounts[0].id);
+    }
   }
+
   renderPortfolioList();
   renderAccountList();
   updateAccountMetrics();
 }
 
 function toggleAccount(acctId) {
-  if (acctState.accounts.has(acctId)) {
-    acctState.accounts.delete(acctId);
-  } else {
-    acctState.accounts.add(acctId);
-  }
+  // Single-select: only one account at a time
+  acctState.accounts.clear();
+  acctState.accounts.add(acctId);
   renderAccountList();
   updateAccountBtnLabel();
   updateAccountMetrics();
@@ -3984,7 +3833,10 @@ async function loadResultTypeData() {
     if (diffMonths >= 36) { params.date_preset = 'maximum'; }
     else                  { params.time_range  = JSON.stringify({ since, until }); }
 
-    const rows = await metaAPI.fetchAllPages(`${metaAPI.adAccountId}/insights`, params);
+    // Use the single selected real Meta account
+    const selectedAccount = getVisibleAccounts().find(a => a.isReal && a.platform === 'meta');
+    const accountId = selectedAccount ? selectedAccount.id : metaAPI.adAccountId;
+    const rows = await metaAPI.fetchAllPages(`${accountId}/insights`, params);
 
     // Group by date: { [date]: { label, total, campaigns:{[name]:count} } }
     const MONTHS_ES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -4292,11 +4144,11 @@ async function hmacSHA256hex(secret, message) {
 }
 
 class MetaAdsAPI {
-  constructor(token, adAccountId, appSecret) {
-    this.token      = token;
-    this.appSecret  = appSecret || null;
-    this.adAccountId = adAccountId.startsWith('act_') ? adAccountId : 'act_' + adAccountId;
-    this._proof     = null; // cached appsecret_proof
+  constructor(token, appSecret) {
+    this.token       = token;
+    this.appSecret   = appSecret || null;
+    this.adAccountId = null;
+    this._proof      = null;
   }
 
   async getProof() {
@@ -4318,23 +4170,28 @@ class MetaAdsAPI {
   }
 
   async validateAndGetAccount() {
-    const [me, acct] = await Promise.all([
-      this.call('me', { fields: 'name,id' }),
-      this.call(this.adAccountId, { fields: 'name,account_id,currency,timezone_name' })
-    ]);
-    return { user: me, account: acct };
+    const me = await this.call('me', { fields: 'name,id' });
+    return { user: me };
   }
 
-  async getDailyInsights(days = 30, actId = null) {
+  async getDailyInsights(days = 30, actId = null, sinceStr = null, untilStr = null) {
     const acct = actId ? (actId.startsWith('act_') ? actId : 'act_' + actId) : this.adAccountId;
-    const today = new Date();
-    const since = new Date(today);
-    since.setDate(since.getDate() - days + 1);
     const fmt = d => d.toISOString().split('T')[0];
+    let since_param, until_param;
+    if (sinceStr && untilStr) {
+      since_param = sinceStr;
+      until_param = untilStr;
+    } else {
+      const today = new Date();
+      const since = new Date(today);
+      since.setDate(since.getDate() - days + 1);
+      since_param = fmt(since);
+      until_param = fmt(today);
+    }
     return this.call(`${acct}/insights`, {
       fields: 'spend,impressions,clicks,ctr,cpc,actions,action_values',
       time_increment: 1,
-      time_range: JSON.stringify({ since: fmt(since), until: fmt(today) }),
+      time_range: JSON.stringify({ since: since_param, until: until_param }),
       level: 'account'
     });
   }
@@ -4584,7 +4441,7 @@ function setMetaConnectedUI(connected, accountName, accountId) {
   document.getElementById('metaConnectedView').style.display = connected ? 'block' : 'none';
   if (connected) {
     document.getElementById('metaAccountName').textContent = accountName || '—';
-    document.getElementById('metaAccountIdDisplay').textContent = 'ID: ' + (accountId || '—');
+    document.getElementById('metaAccountIdDisplay').textContent = 'Meta Ads conectado';
     document.getElementById('metaIntgDesc').textContent = accountName || 'Meta Ads conectado';
   } else {
     document.getElementById('metaIntgDesc').textContent = 'Facebook e Instagram Ads Manager';
@@ -4598,16 +4455,11 @@ async function connectMetaAds(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
 
   const token     = document.getElementById('metaTokenInput').value.trim();
-  const accountId = document.getElementById('metaAdAccountInput').value.trim();
   const appId     = document.getElementById('metaAppIdInput').value.trim();
   const appSecret = document.getElementById('metaAppSecretInput').value.trim();
 
   if (!token) {
     showToast('error', '', 'El Access Token es obligatorio');
-    return;
-  }
-  if (!accountId) {
-    showToast('error', '', 'El Ad Account ID es obligatorio (ej: act_123456)');
     return;
   }
 
@@ -4616,27 +4468,20 @@ async function connectMetaAds(e) {
   btn.innerHTML = '<div class="spinner" style="width:15px;height:15px;border-width:2px;flex-shrink:0"></div>&nbsp;Validando credenciales...';
 
   try {
-    const api = new MetaAdsAPI(token, accountId, appSecret || null);
-    const { user, account } = await api.validateAndGetAccount();
+    const api = new MetaAdsAPI(token, appSecret || null);
+    const { user } = await api.validateAndGetAccount();
 
-    // Guardar en localStorage
-    localStorage.setItem('metaAdsCreds', JSON.stringify({
-      token, accountId, appId, appSecret
-    }));
+    localStorage.setItem('metaAdsCreds', JSON.stringify({ token, appId, appSecret }));
     metaAPI = api;
-    metaAPI._spendCache = {}; // clear any stale cache
+    metaAPI._spendCache = {};
 
-    setMetaConnectedUI(true, account.name || user.name, account.account_id || accountId);
-    showToast('success', '', 'Meta Ads conectado — sincronizando datos...');
+    setMetaConnectedUI(true, user.name, null);
+    showToast('success', '', 'Meta Ads conectado — cargando portafolios...');
 
-    await syncMetaData(true);
-    showToast('success', '', 'Datos en tiempo real cargados correctamente');
-    loadMetaPortfoliosAndAccounts(); // async, no await — runs in background
+    loadMetaPortfoliosAndAccounts();
 
   } catch (err) {
-    const msg = err.message.includes('Invalid OAuth') ? 'Access Token inválido o expirado'
-              : err.message.includes('does not exist') ? 'Ad Account ID no encontrado'
-              : err.message;
+    const msg = err.message.includes('Invalid OAuth') ? 'Access Token inválido o expirado' : err.message;
     showToast('error', '', 'Error: ' + msg);
     btn.disabled = false;
     btn.innerHTML = 'Validar y conectar Meta Ads';
@@ -4646,88 +4491,29 @@ async function connectMetaAds(e) {
 // ─── Sync ──────────────────────────────────────────────
 
 async function syncMetaData(silent) {
-  if (silent === undefined) silent = false;
   if (!metaAPI) return;
 
   const syncBtn = document.getElementById('metaSyncBtn');
   if (syncBtn) { syncBtn.disabled = true; syncBtn.textContent = 'Sincronizando...'; }
-  if (!silent) showToast('info', '', 'Sincronizando datos de Meta Ads...');
+  if (!silent) showToast('info', '', 'Sincronizando portafolios y datos...');
 
   try {
-    const [dailyRes, campRes, adsetRes, adRes] = await Promise.all([
-      metaAPI.getDailyInsights(30),
-      metaAPI.getCampaigns(),
-      metaAPI.getAdSets(),
-      metaAPI.getAds()
-    ]);
+    // Reload portfolios and accounts from Meta
+    await loadMetaPortfoliosAndAccounts();
 
-    // ── Daily chart data ────────────────────────────────
-    const daily = (dailyRes.data || []).slice(-13);
-
-    if (daily.length > 0) {
-      const pad13 = arr => {
-        while (arr.length < 13) arr.unshift(arr[0] ?? 0);
-        return arr.slice(-13);
-      };
-
-      const MONTHS_ES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-      const newDays = daily.map(d => {
-        const dt = new Date(d.date_start + 'T00:00:00');
-        return dt.getDate() + ' ' + MONTHS_ES[dt.getMonth()];
-      });
-      DAYS.splice(0, DAYS.length, ...newDays);
-
-      DATA.meta.inversion    = pad13(daily.map(d => Math.round(parseFloat(d.spend || 0))));
-      DATA.meta.impresiones  = pad13(daily.map(d => parseInt(d.impressions || 0)));
-      DATA.meta.clics        = pad13(daily.map(d => parseInt(d.clicks || 0)));
-      DATA.meta.conversiones = pad13(daily.map(d => metaGetConversions(d.actions)));
-      DATA.meta.ctr          = pad13(daily.map(d => parseFloat(d.ctr || 0)));
-      DATA.meta.roas         = pad13(daily.map(d => {
-        const sp = parseFloat(d.spend || 0);
-        const rv = metaGetRevenue(d.action_values);
-        return sp > 0 ? parseFloat((rv / sp).toFixed(2)) : 0;
-      }));
-
-      // Recalculate general as sum/avg
-      DATA.general.inversion    = DATA.meta.inversion.map((v,i)    => v + DATA.google.inversion[i]    + DATA.tiktok.inversion[i]);
-      DATA.general.impresiones  = DATA.meta.impresiones.map((v,i)  => v + DATA.google.impresiones[i]  + DATA.tiktok.impresiones[i]);
-      DATA.general.clics        = DATA.meta.clics.map((v,i)        => v + DATA.google.clics[i]        + DATA.tiktok.clics[i]);
-      DATA.general.conversiones = DATA.meta.conversiones.map((v,i) => v + DATA.google.conversiones[i] + DATA.tiktok.conversiones[i]);
-      DATA.general.ctr          = DATA.meta.ctr.map((v,i)  => parseFloat(((v + DATA.google.ctr[i]  + DATA.tiktok.ctr[i])  / 3).toFixed(2)));
-      DATA.general.roas         = DATA.meta.roas.map((v,i) => parseFloat(((v + DATA.google.roas[i] + DATA.tiktok.roas[i]) / 3).toFixed(2)));
+    // If there's a selected account, refresh its chart data
+    if (acctState.accounts.size > 0) {
+      if (!metaAPI._spendCache) metaAPI._spendCache = {};
+      else metaAPI._spendCache = {}; // clear cache to force fresh data
+      await updateAccountMetrics();
     }
 
-    // ── Table data ──────────────────────────────────────
-    if ((campRes.data || []).length > 0)
-      TABLE_DATA.meta.campaign = campRes.data.slice(0,8).map(metaMapTableRow);
-    if ((adsetRes.data || []).length > 0)
-      TABLE_DATA.meta.adset = adsetRes.data.slice(0,8).map(metaMapTableRow);
-    if ((adRes.data || []).length > 0)
-      TABLE_DATA.meta.ad = adRes.data.slice(0,8).map(metaMapTableRow);
-
-    // ── Refresh charts + table ──────────────────────────
-    if (mainChart) {
-      mainChart.data.labels = [...DAYS];
-      mainChart.data.datasets = buildMainDatasets();
-      mainChart.update();
-    }
-    if (donutChart) {
-      donutChart.data.datasets[0].data = [
-        DATA.meta.inversion.reduce((a,b)=>a+b,0),
-        DATA.google.inversion.reduce((a,b)=>a+b,0),
-        DATA.tiktok.inversion.reduce((a,b)=>a+b,0)
-      ];
-      donutChart.update();
-    }
-    if (state.tablePlatform === 'meta') renderTable();
-
-    // ── Last sync timestamp ─────────────────────────────
     const now = new Date();
     const syncLabel = 'Última sync: ' + now.toLocaleTimeString('es', { hour:'2-digit', minute:'2-digit' });
     const lastSyncEl = document.getElementById('metaLastSync');
     if (lastSyncEl) lastSyncEl.textContent = syncLabel;
 
-    if (!silent) showToast('success', '✅', 'Datos de Meta Ads actualizados');
+    if (!silent) showToast('success', '✅', 'Datos actualizados correctamente');
 
   } catch (err) {
     if (!silent) showToast('error', '❌', 'Error al sincronizar: ' + err.message);
@@ -4864,24 +4650,21 @@ async function loadMetaPortfoliosAndAccounts() {
   if (!saved) return;
   try {
     const creds = JSON.parse(saved);
-    const { token, accountId, appId, appSecret } = creds;
-    if (!token || !accountId) return;
+    const { token, appId, appSecret } = creds;
+    if (!token) return;
 
-    // Pre-fill form fields
-    document.getElementById('metaTokenInput').value     = token;
-    document.getElementById('metaAdAccountInput').value = accountId;
+    document.getElementById('metaTokenInput').value = token;
     if (appId)     document.getElementById('metaAppIdInput').value     = appId;
     if (appSecret) document.getElementById('metaAppSecretInput').value = appSecret;
 
-    metaAPI = new MetaAdsAPI(token, accountId, appSecret || null);
+    metaAPI = new MetaAdsAPI(token, appSecret || null);
     metaAPI._spendCache = {};
 
     metaAPI.validateAndGetAccount()
-      .then(({ user, account }) => {
-        setMetaConnectedUI(true, account.name || user.name, account.account_id || accountId);
-        return syncMetaData(true);
+      .then(({ user }) => {
+        setMetaConnectedUI(true, user.name, null);
+        loadMetaPortfoliosAndAccounts();
       })
-      .then(() => loadMetaPortfoliosAndAccounts())
       .catch(err => {
         console.warn('[Meta] Auto-login failed:', err.message);
         localStorage.removeItem('metaAdsCreds');

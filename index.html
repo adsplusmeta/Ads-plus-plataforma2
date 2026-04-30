@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdPulse — Dashboard</title>
+<title>AdsPLUS — Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -18,8 +18,8 @@
     --border: rgba(0,180,216,0.1);
     --border-hover: rgba(0,180,216,0.25);
     --text: #e8f0fe;
-    --text-muted: #5d7a9a;
-    --text-dim: #2a3d55;
+    --text-muted: #7fa8cc;
+    --text-dim: #5a80a8;
     --accent: #00b4d8;
     --accent-glow: rgba(0,180,216,0.2);
     --meta: #1877F2;
@@ -34,6 +34,151 @@
     --sidebar-w: 240px;
     --header-h: 64px;
   }
+
+  /* ── LIGHT THEME ── */
+  [data-theme="light"] {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #e8eef5;
+    --surface3: #dce6f0;
+    --border: rgba(0,100,160,0.13);
+    --border-hover: rgba(0,100,160,0.28);
+    --text: #0d1e2e;
+    --text-muted: #3a6080;
+    --text-dim: #5a7a96;
+    --accent: #0077b6;
+    --accent-glow: rgba(0,119,182,0.15);
+    --meta-soft: rgba(24,119,242,0.1);
+    --google-soft: rgba(52,168,83,0.1);
+    --tiktok-soft: rgba(0,245,212,0.08);
+  }
+
+  [data-theme="light"] .sidebar {
+    background: #ffffff;
+    border-right: 1px solid rgba(0,100,160,0.12);
+  }
+  [data-theme="light"] .topbar {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0,100,160,0.12);
+    box-shadow: 0 1px 8px rgba(0,50,100,0.07);
+  }
+  [data-theme="light"] .nav-item:hover,
+  [data-theme="light"] .nav-item.active {
+    background: rgba(0,119,182,0.08);
+  }
+  [data-theme="light"] .metric-card {
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0,50,100,0.08);
+  }
+  [data-theme="light"] .campaigns-section,
+  [data-theme="light"] .ams-wrap,
+  [data-theme="light"] .charts-section {
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0,50,100,0.06);
+  }
+  [data-theme="light"] .ams-table tbody tr { background: #ffffff; }
+  [data-theme="light"] .ams-table tbody tr:hover { background: #f0f4f8; }
+  [data-theme="light"] .ams-table tbody tr.ams-row-checked { background: rgba(0,119,182,0.06); }
+  [data-theme="light"] .ams-table td:first-child,
+  [data-theme="light"] .ams-table td:nth-child(2),
+  [data-theme="light"] .ams-table td:nth-child(3) { background: inherit; }
+  [data-theme="light"] .ams-table thead th { background: #f0f4f8; color: #3a6080; }
+  [data-theme="light"] thead th { background: #e8eef5; color: #3a6080; }
+  [data-theme="light"] .acct-dropdown { box-shadow: 0 8px 32px rgba(0,50,100,0.15); }
+  [data-theme="light"] .dropdown-panel { box-shadow: 0 8px 32px rgba(0,50,100,0.15); }
+
+  /* ── Texto y números en tema claro ── */
+  /* Métricas principales (Inversión) — deben ser oscuras y bien legibles */
+  [data-theme="light"] .ams-metric { color: #0d2a40; }
+  /* Métricas secundarias (Alcance, Impresiones, CTR…) */
+  [data-theme="light"] .ams-metric.dim { color: #1e5272; }
+  /* Celdas generales de tablas (dashboard) */
+  [data-theme="light"] tbody td { color: #1e4a6a; }
+  /* Nombre de campaña/conjunto/anuncio en la tabla */
+  [data-theme="light"] .ams-name-link { color: #0d2a40; }
+  /* Headers de columna */
+  [data-theme="light"] .ams-table thead th { color: #2a5a80; }
+  [data-theme="light"] thead th { color: #2a5a80; }
+  /* Status pill en claro */
+  [data-theme="light"] .ams-status-pill.active  { background: rgba(0,160,100,.1);  color: #007a45; }
+  [data-theme="light"] .ams-status-pill.paused  { background: rgba(60,90,120,.1);  color: #2a5070; }
+  [data-theme="light"] .ams-status-pill.ended   { background: rgba(200,50,60,.08); color: #a02030; }
+  /* Breadcrumb */
+  [data-theme="light"] .ams-bc-item  { color: #0077b6; }
+  [data-theme="light"] .ams-bc-current { color: #0d2a40; }
+  [data-theme="light"] .ams-bc-sep  { color: #7090a8; }
+  /* Toggle track en claro */
+  [data-theme="light"] .ams-toggle-slider { background: #dce8f0; border-color: #9ab8cc; }
+  [data-theme="light"] .ams-toggle-slider:before { background: #7090a8; }
+  [data-theme="light"] .ams-toggle input:checked + .ams-toggle-slider { background: rgba(0,150,90,.15); border-color: #00966e; }
+  [data-theme="light"] .ams-toggle input:checked + .ams-toggle-slider:before { background: #00966e; }
+  /* Sidebar labels */
+  [data-theme="light"] .sidebar-label { color: #2a5a80; }
+  [data-theme="light"] .acct-bar-label { color: #2a5a80; }
+  /* Valores de métricas en cards del dashboard */
+  [data-theme="light"] .metric-value { color: #0d2a40; }
+  [data-theme="light"] .metric-label { color: #3a6080; }
+  /* Bulk bar en claro */
+  [data-theme="light"] .ams-bulk-bar { background: rgba(0,100,180,.06); border-bottom-color: rgba(0,100,180,.15); }
+  [data-theme="light"] .ams-bulk-count { color: #0055a0; }
+  /* Pagination */
+  [data-theme="light"] .ams-page-btn { color: #1e4a6a; border-color: #b0cce0; }
+  [data-theme="light"] .ams-page-btn.active { background: #0077b6; border-color: #0077b6; color: #fff; }
+  [data-theme="light"] #amsPageInfo { color: #3a6080; }
+  /* Números de tabla dashboard (inversión, mensajes, etc.) */
+  [data-theme="light"] .td-number { color: #0d2a40; }
+  [data-theme="light"] .td-number.positive { color: #007a45; }
+  [data-theme="light"] .td-number.negative { color: #a02030; }
+  /* Nombre de fila en tabla dashboard */
+  [data-theme="light"] .td-name { color: #0d2a40; }
+  /* Max badge de analítica */
+  [data-theme="light"] .ams-max-badge { color: #2a5a80; background: #e8eef5; border-color: #b0cce0; }
+  /* Toolbar title */
+  [data-theme="light"] .ams-toolbar-title { color: #0d2a40; }
+  /* Empty / loading states */
+  [data-theme="light"] .ams-empty, [data-theme="light"] .ams-loading { color: #3a6080; }
+  /* Row icon */
+  [data-theme="light"] .ams-row-icon { opacity: .7; color: #2a5a80; }
+
+  /* ── THEME TOGGLE BUTTON ── */
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px 5px 8px;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    transition: border-color .15s, background .15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover { border-color: var(--border-hover); }
+  .theme-toggle-track {
+    width: 28px; height: 16px;
+    background: var(--surface3);
+    border-radius: 20px;
+    position: relative;
+    transition: background .25s;
+    flex-shrink: 0;
+    border: 1px solid var(--border-hover);
+  }
+  .theme-toggle-track::after {
+    content: '';
+    position: absolute;
+    width: 11px; height: 11px;
+    background: var(--text-dim);
+    border-radius: 50%;
+    top: 50%; left: 2px;
+    transform: translateY(-50%);
+    transition: transform .25s, background .25s;
+  }
+  [data-theme="light"] .theme-toggle-track { background: #cce3f5; border-color: #0077b6; }
+  [data-theme="light"] .theme-toggle-track::after { transform: translateX(12px) translateY(-50%); background: #0077b6; }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -67,48 +212,35 @@
   .logo-mark {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
   }
 
-  .logo-icon {
-    width: 32px;
-    height: 32px;
-    background: #00b4d8;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    position: relative;
-    overflow: hidden;
+  /* SVG logo — colores controlados por variables */
+  .logo-svg-wrap {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
   }
+  .logo-svg-wrap svg { width: 100%; height: 100%; }
 
-  .logo-icon::before {
-    content: '';
-    position: absolute;
-    width: 18px; height: 18px;
-    border: 2px solid rgba(255,255,255,0.9);
-    border-radius: 4px;
-    top: 50%; left: 50%;
-    transform: translate(-50%,-50%) rotate(15deg);
-  }
+  /* Trazos del logo en modo oscuro: azul brillante del acento */
+  .logo-stroke { stroke: #0066ff; fill: none; }
+  .logo-fill   { fill: #0066ff; }
 
-  .logo-icon::after {
-    content: '';
-    position: absolute;
-    width: 8px; height: 8px;
-    background: rgba(255,255,255,0.9);
-    border-radius: 2px;
-    top: 9px; left: 9px;
-  }
+  /* En modo claro: azul más profundo */
+  [data-theme="light"] .logo-stroke { stroke: #0044cc; }
+  [data-theme="light"] .logo-fill   { fill: #0044cc; }
 
   .logo-text {
     font-family: 'Syne', sans-serif;
     font-weight: 800;
-    font-size: 18px;
-    letter-spacing: -0.5px;
+    font-size: 17px;
+    letter-spacing: 0.5px;
     color: var(--text);
+    line-height: 1;
   }
-
-  .logo-text span { color: #00b4d8; }
+  .logo-text .logo-plus { color: #0066ff; }
+  [data-theme="light"] .logo-text .logo-plus { color: #0044cc; }
 
   .sidebar-section {
     padding: 16px 12px 8px;
@@ -116,10 +248,10 @@
 
   .sidebar-label {
     font-size: 10px;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--text-dim);
+    color: #6a9abf;
     padding: 0 8px;
     margin-bottom: 6px;
   }
@@ -201,9 +333,9 @@
     flex-shrink: 0;
   }
 
-  .platform-dot.connected { background: var(--success); box-shadow: 0 0 6px var(--success); }
-  .platform-dot.pending { background: var(--warning); }
-  .platform-dot.disconnected { background: var(--text-dim); }
+  .platform-dot.connected    { background: var(--success); box-shadow: 0 0 6px rgba(81,207,102,.5); }
+  .platform-dot.pending      { background: var(--warning); box-shadow: 0 0 6px rgba(255,169,77,.4); }
+  .platform-dot.disconnected { background: var(--danger);  box-shadow: 0 0 6px rgba(255,77,109,.4); }
 
   .platform-name {
     font-size: 12px;
@@ -260,6 +392,7 @@
     flex-direction: column;
     overflow: hidden;
     min-width: 0;
+    max-width: 100%;
   }
 
   /* ── HEADER ── */
@@ -369,6 +502,7 @@
   .content {
     flex: 1;
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 24px;
     display: flex;
     flex-direction: column;
@@ -567,6 +701,8 @@
   .chart-main-wrap {
     position: relative;
     min-height: 340px;
+    overflow: hidden;
+    min-width: 0;
   }
 
   .chart-side {
@@ -748,16 +884,16 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--text-dim);
+    color: #8eb8d8;
     border-bottom: 1px solid var(--border);
-    font-weight: 500;
+    font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
     background: var(--surface2);
     transition: color 0.15s;
   }
 
-  thead th:hover { color: var(--text-muted); }
+  thead th:hover { color: var(--text); }
 
   thead th .sort-icon { margin-left: 4px; opacity: 0.5; }
 
@@ -773,7 +909,7 @@
   tbody td {
     padding: 13px 20px;
     font-size: 13px;
-    color: var(--text-muted);
+    color: #9ab8d0;
     white-space: nowrap;
   }
 
@@ -958,6 +1094,224 @@
   .charts-section { animation: fadeUp 0.45s 0.05s ease both; }
   .insights-row { animation: fadeUp 0.45s 0.1s ease both; }
   .campaigns-section { animation: fadeUp 0.45s 0.15s ease both; }
+
+  /* ─── ADS MANAGER (Analíticas) ────────────────────── */
+  .ams-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .ams-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .ams-toolbar-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    flex: 1;
+    min-width: 120px;
+  }
+  .ams-max-badge {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .ams-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .ams-bc-item {
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .ams-bc-item:hover { text-decoration: underline; }
+  .ams-bc-sep { color: var(--text-dim); opacity: .5; }
+  .ams-bc-current { color: var(--text); font-weight: 600; }
+  .ams-bulk-bar {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    background: rgba(99,102,241,.08);
+    border-bottom: 1px solid rgba(99,102,241,.2);
+    font-size: 13px;
+  }
+  .ams-bulk-bar.visible { display: flex; }
+  .ams-bulk-count { font-weight: 600; color: var(--accent); }
+  .ams-bulk-action {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+  .ams-bulk-action:hover { border-color: var(--accent); }
+  .ams-bulk-action.danger { color: var(--danger); }
+  .ams-bulk-action.danger:hover { border-color: var(--danger); }
+  .ams-table-wrap { overflow-x: auto; }
+  .ams-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .ams-table thead th {
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: #8eb8d8;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .ams-table thead th:first-child  { width: 36px; padding-left: 18px; position: sticky; left: 0; z-index: 3; background: var(--surface); }
+  .ams-table thead th:nth-child(2)  { width: 32px; position: sticky; left: 54px; z-index: 3; background: var(--surface); }
+  .ams-table thead th:nth-child(3)  { position: sticky; left: 86px; z-index: 3; background: var(--surface); box-shadow: 2px 0 8px rgba(0,0,0,.18); }
+  .ams-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    transition: background .12s;
+  }
+  .ams-table tbody tr:last-child { border-bottom: none; }
+  .ams-table tbody tr:hover { background: var(--surface2); }
+  .ams-table tbody tr.ams-row-checked { background: rgba(99,102,241,.07); }
+  .ams-table td { padding: 11px 12px; vertical-align: middle; }
+  .ams-table td:first-child  { padding-left: 18px; width: 36px; position: sticky; left: 0; background: inherit; z-index: 1; }
+  .ams-table td:nth-child(2)  { width: 32px; position: sticky; left: 54px; background: inherit; z-index: 1; }
+  .ams-table td:nth-child(3)  { position: sticky; left: 86px; background: inherit; z-index: 1; box-shadow: 2px 0 8px rgba(0,0,0,.18); }
+  .ams-cb {
+    width: 16px; height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ams-row-icon { opacity: .55; display: flex; align-items: center; }
+  .ams-name-cell { display: flex; align-items: center; gap: 8px; min-width: 220px; max-width: 420px; overflow: hidden; }
+  .ams-name-link {
+    color: var(--text);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+    transition: color .15s;
+  }
+  .ams-name-link:hover { color: var(--accent); text-decoration: underline; }
+  .ams-name-link.no-drill { cursor: default; }
+  .ams-name-link.no-drill:hover { color: var(--text); text-decoration: none; }
+  .ams-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .ams-status-pill.active  { background: rgba(0,208,132,.12); color: #00d084; }
+  .ams-status-pill.paused  { background: rgba(148,163,184,.1); color: var(--text-dim); }
+  .ams-status-pill.ended   { background: rgba(239,68,68,.1);   color: var(--danger); }
+  .ams-metric { text-align: right; font-family: 'DM Mono', monospace; color: var(--text); white-space: nowrap; }
+  .ams-metric.dim { color: #9ab8d0; }
+  .ams-empty {
+    text-align: center;
+    padding: 52px 20px;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  .ams-loading {
+    text-align: center;
+    padding: 52px 20px;
+    color: var(--text-dim);
+    font-size: 13px;
+    opacity: .6;
+  }
+  .ams-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ams-page-btns { display: flex; gap: 4px; }
+  .ams-page-btn {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .12s;
+  }
+  .ams-page-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .ams-page-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .ams-toggle-wrap {
+    display: flex;
+    align-items: center;
+  }
+  .ams-toggle {
+    position: relative;
+    display: inline-block;
+    width: 34px; height: 18px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .ams-toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .ams-toggle-slider {
+    position: absolute; inset: 0;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .ams-toggle-slider:before {
+    content: '';
+    position: absolute;
+    width: 12px; height: 12px;
+    left: 2px; top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--text-dim);
+    transition: transform .2s, background .2s;
+  }
+  .ams-toggle input:checked + .ams-toggle-slider { background: rgba(0,208,132,.25); border-color: #00d084; }
+  .ams-toggle input:checked + .ams-toggle-slider:before { transform: translateX(16px) translateY(-50%); background: #00d084; }
 
   /* Platform selector row for campaigns */
   .platform-selector {
@@ -1291,8 +1645,8 @@
     border-radius: 12px; padding: 10px 16px;
   }
   .acct-bar-label {
-    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
-    color: var(--text-dim); margin-right: 4px; white-space: nowrap;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    color: #6a9abf; margin-right: 4px; white-space: nowrap;
   }
   .acct-selector {
     position: relative; display: inline-flex; align-items: center;
@@ -1960,8 +2314,22 @@
   <div class="collapse-btn" id="collapseBtn" title="Colapsar sidebar">‹</div>
   <div class="sidebar-logo">
     <div class="logo-mark">
-      <div class="logo-icon"></div>
-      <div class="logo-text">Ad<span>Pulse</span></div>
+      <div class="logo-svg-wrap">
+        <svg viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
+          <!-- Círculo contenedor -->
+          <circle cx="340" cy="340" r="220" class="logo-stroke" stroke-width="3"/>
+          <!-- Letra A - pierna izquierda -->
+          <path d="M 260 450 L 310 240" class="logo-stroke" stroke-width="18" stroke-linecap="round"/>
+          <!-- Letra A - pierna derecha -->
+          <path d="M 420 450 L 370 240" class="logo-stroke" stroke-width="18" stroke-linecap="round"/>
+          <!-- Pulso ECG como barra transversal -->
+          <path d="M 270 340 L 300 340 L 310 315 L 325 365 L 340 305 L 355 365 L 370 315 L 380 340 L 410 340"
+                class="logo-stroke" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Punto en pico central -->
+          <circle cx="340" cy="305" r="5" class="logo-fill"/>
+        </svg>
+      </div>
+      <div class="logo-text">ADS<span class="logo-plus">PLUS</span></div>
     </div>
   </div>
 
@@ -1971,10 +2339,9 @@
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       Dashboard
     </div>
-    <div class="nav-item">
+    <div class="nav-item" id="navAnalitica" onclick="navigateTo('analitica')">
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       Analíticas
-      <span class="nav-badge">NEW</span>
     </div>
   </div>
 
@@ -2000,19 +2367,19 @@
   <div class="platform-status">
     <div class="sidebar-label" style="padding: 0 8px; margin-bottom: 8px;">Conexiones</div>
     <div class="platform-row">
-      <div class="platform-dot connected"></div>
+      <div class="platform-dot disconnected" id="sidebarDotMeta"></div>
       <span class="platform-name">Meta Ads</span>
-      <span class="platform-status-text">OK</span>
+      <span class="platform-status-text" id="sidebarStatusMeta">—</span>
     </div>
     <div class="platform-row">
-      <div class="platform-dot connected"></div>
+      <div class="platform-dot disconnected" id="sidebarDotGoogle"></div>
       <span class="platform-name">Google Ads</span>
-      <span class="platform-status-text">OK</span>
+      <span class="platform-status-text" id="sidebarStatusGoogle">—</span>
     </div>
     <div class="platform-row">
-      <div class="platform-dot pending"></div>
+      <div class="platform-dot pending" id="sidebarDotTiktok"></div>
       <span class="platform-name">TikTok Ads</span>
-      <span class="platform-status-text">DEMO</span>
+      <span class="platform-status-text" id="sidebarStatusTiktok">DEMO</span>
     </div>
   </div>
 
@@ -2058,6 +2425,12 @@
         <span id="dateDisplay">Abr 1 – Abr 25, 2026</span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
+
+      <!-- THEME TOGGLE -->
+      <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar tema">
+        <div class="theme-toggle-track"></div>
+        <span id="themeToggleLabel">Oscuro</span>
+      </button>
       <button class="btn btn-ghost" id="exportBtn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Exportar</span>
@@ -2243,31 +2616,6 @@
       </div>
     </div>
 
-    <!-- INSIGHTS ROW -->
-    <div class="insights-row">
-      <div class="insight-card">
-        <div class="insight-header">
-          <div class="insight-icon up"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
-          <div class="insight-title">Meta supera benchmark</div>
-        </div>
-        <div class="insight-body">El ROAS de <strong>Meta Ads</strong> creció 22.1% esta semana. La campaña <strong>"Retargeting Q2"</strong> es la principal impulsora con ROAS de 4.8x.</div>
-      </div>
-      <div class="insight-card">
-        <div class="insight-header">
-          <div class="insight-icon warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
-          <div class="insight-title">TikTok con bajada de CTR</div>
-        </div>
-        <div class="insight-body">El CTR en TikTok bajó a <strong>1.2%</strong> esta semana. Considera renovar las creatividades del conjunto <strong>"Gen Z — TOFU"</strong> que lleva 18 días activo.</div>
-      </div>
-      <div class="insight-card">
-        <div class="insight-header">
-          <div class="insight-icon info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></div>
-          <div class="insight-title">Oportunidad en Google</div>
-        </div>
-        <div class="insight-body">3 palabras clave en <strong>Google Search</strong> tienen Quality Score &gt;8 con volumen alto. Aumentar puja podría generar <strong>+240 conversiones/mes</strong> estimadas.</div>
-      </div>
-    </div>
-
     <!-- CAMPAIGNS TABLE -->
     <div class="campaigns-section">
       <div class="campaigns-header">
@@ -2290,6 +2638,15 @@
           <input type="text" placeholder="Buscar..." id="tableSearch">
         </div>
 
+        <div style="position:relative">
+          <button class="btn btn-ghost" id="colPickerBtn" style="font-size:12px; padding:6px 12px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Columnas
+          </button>
+          <div id="colPickerDropdown" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;min-width:180px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+            <div style="font-size:11px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">Columnas adicionales</div>
+          </div>
+        </div>
         <button class="btn btn-ghost" style="font-size:12px; padding:6px 12px;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
           Filtros
@@ -2298,19 +2655,15 @@
 
       <div class="table-wrap">
         <table id="dataTable">
-          <thead>
+          <thead id="tableHead">
             <tr>
               <th>Nombre <span class="sort-icon">↕</span></th>
               <th>Estado</th>
               <th>Plataforma</th>
               <th style="text-align:right">Inversión <span class="sort-icon">↕</span></th>
-              <th style="text-align:right">Impresiones</th>
-              <th style="text-align:right">Clics</th>
-              <th style="text-align:right">CTR</th>
-              <th style="text-align:right">Conv.</th>
-              <th style="text-align:right">ROAS</th>
-              <th style="text-align:right">CPC</th>
-              <th>Tendencia</th>
+              <th style="text-align:right">Mensajes</th>
+              <th style="text-align:right">Pedidos</th>
+              <th style="text-align:right">Compras</th>
               <th></th>
             </tr>
           </thead>
@@ -2327,6 +2680,101 @@
     </div>
 
     </div><!-- /page-dashboard -->
+
+    <!-- ═══════════════════ PAGE: ANALÍTICAS ═══════════════════ -->
+    <div class="page" id="page-analitica">
+
+      <!-- ACCOUNT SELECTOR BAR (sincronizado con Dashboard) -->
+      <div class="acct-bar" id="analiticaAcctBar">
+        <span class="acct-bar-label">Viendo:</span>
+        <div class="acct-selector">
+          <button class="acct-btn" onclick="toggleAcctDropdown('analiticaPortfolioDropdown', event)">
+            <span id="analiticaPortfolioBtnLabel">Seleccionar portafolio</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-left:4px;opacity:.5"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="acct-dropdown" id="analiticaPortfolioDropdown">
+            <div style="padding:10px 14px 6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim)">Portafolio Comercial</div>
+            <div id="analiticaPortfolioList"></div>
+          </div>
+        </div>
+        <div class="acct-bar-divider"></div>
+        <div class="acct-selector">
+          <button class="acct-btn" onclick="toggleAcctDropdown('analiticaAccountDropdown', event)">
+            <span id="analiticaAccountBtnLabel">Seleccionar cuenta</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-left:4px;opacity:.5"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="acct-dropdown" id="analiticaAccountDropdown">
+            <div style="padding:10px 14px 6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim)">Cuenta Publicitaria</div>
+            <div id="analiticaAccountList"></div>
+          </div>
+        </div>
+        <div style="flex:1"></div>
+      </div>
+
+      <!-- ADS MANAGER TABLE -->
+      <div class="ams-wrap">
+
+        <!-- Toolbar -->
+        <div class="ams-toolbar">
+          <div class="ams-toolbar-title" id="amsTitle">Campañas</div>
+          <div class="ams-max-badge">Tiempo máximo</div>
+          <div class="search-box" style="margin-left:auto">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Buscar..." id="amsSearch" oninput="amsRenderRows()">
+          </div>
+          <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Filtros
+          </button>
+        </div>
+
+        <!-- Breadcrumb -->
+        <div class="ams-breadcrumb" id="amsBreadcrumb">
+          <span class="ams-bc-current">Campañas</span>
+        </div>
+
+        <!-- Bulk action bar -->
+        <div class="ams-bulk-bar" id="amsBulkBar">
+          <span class="ams-bulk-count" id="amsBulkCount">0 seleccionados</span>
+          <button class="ams-bulk-action" onclick="amsBulkActivate()">Activar</button>
+          <button class="ams-bulk-action" onclick="amsBulkPause()">Pausar</button>
+          <button class="ams-bulk-action danger" onclick="amsBulkDeselect()">Cancelar selección</button>
+        </div>
+
+        <!-- Table -->
+        <div class="ams-table-wrap">
+          <table class="ams-table" id="amsTable">
+            <thead>
+              <tr>
+                <th><input type="checkbox" class="ams-cb" id="amsCheckAll" onchange="amsToggleAll(this.checked)"></th>
+                <th></th><!-- icon -->
+                <th style="text-align:left;min-width:220px">Nombre</th>
+                <th style="text-align:left">Estado</th>
+                <th style="text-align:right">Inversión</th>
+                <th style="text-align:right">Alcance</th>
+                <th style="text-align:right">Impresiones</th>
+                <th style="text-align:right">Clics</th>
+                <th style="text-align:right">CTR</th>
+                <th style="text-align:right">CPM</th>
+                <th style="text-align:right">CPC</th>
+                <th style="text-align:right">Conversiones</th>
+              </tr>
+            </thead>
+            <tbody id="amsBody">
+              <tr><td colspan="12" class="ams-empty">Selecciona una cuenta publicitaria para ver las campañas</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="ams-pagination" id="amsPagination">
+          <span id="amsPageInfo" style="color:var(--text-dim)"></span>
+          <div class="ams-page-btns" id="amsPageBtns"></div>
+        </div>
+
+      </div><!-- /ams-wrap -->
+
+    </div><!-- /page-analitica -->
 
     <!-- ═══════════════════ PAGE: CONFIGURACIÓN ═══════════════════ -->
     <div class="page" id="page-configuracion">
@@ -2654,22 +3102,22 @@ const DATA = {
 const TABLE_DATA = {
   meta: {
     campaign: [
-      {name:'Retargeting Q2 — Conversiones',status:'active',inv:4200,imp:720000,clics:19400,conv:312,ctr:2.69,roas:4.8,cpc:0.22},
-      {name:'Prospección — Intereses Amplios',status:'active',inv:3800,imp:1100000,clics:25300,conv:198,ctr:2.30,roas:3.1,cpc:0.15},
-      {name:'Lookalike — Compradores 90d',status:'paused',inv:2100,imp:380000,clics:9800,conv:124,ctr:2.58,roas:2.9,cpc:0.21},
-      {name:'Brand Awareness — Video',status:'active',inv:1140,imp:900000,clics:8100,conv:42,ctr:0.90,roas:1.8,cpc:0.14},
+      {name:'Retargeting Q2 — Conversiones',status:'active',inv:4200,imp:720000,reach:410000,clics:19400,ctr:2.69,roas:4.8,cpc:0.22,cpm:5.83,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'84'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'218'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'156'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'18720'}]}},
+      {name:'Prospección — Intereses Amplios',status:'active',inv:3800,imp:1100000,reach:620000,clics:25300,ctr:2.30,roas:3.1,cpc:0.15,cpm:3.45,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'312'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'142'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'87'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'11780'}]}},
+      {name:'Lookalike — Compradores 90d',status:'paused',inv:2100,imp:380000,reach:210000,clics:9800,ctr:2.58,roas:2.9,cpc:0.21,cpm:5.53,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'47'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'98'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'62'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'6090'}]}},
+      {name:'Brand Awareness — Video',status:'active',inv:1140,imp:900000,reach:540000,clics:8100,ctr:0.90,roas:1.8,cpc:0.14,cpm:1.27,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'19'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'31'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'21'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'2052'}]}},
     ],
     adset: [
-      {name:'Mujeres 25-34 — Intereses Moda',status:'active',inv:1800,imp:310000,clics:8200,conv:98,ctr:2.65,roas:4.2,cpc:0.22},
-      {name:'Hombres 18-35 — Deporte',status:'active',inv:1600,imp:280000,clics:7100,conv:87,ctr:2.54,roas:3.8,cpc:0.23},
-      {name:'Retargeting — Carrito Abandonado',status:'active',inv:980,imp:82000,clics:3400,conv:112,ctr:4.15,roas:6.2,cpc:0.29},
-      {name:'LAL 2% — Base Compradores',status:'paused',inv:750,imp:190000,clics:4100,conv:52,ctr:2.16,roas:3.0,cpc:0.18},
+      {name:'Mujeres 25-34 — Intereses Moda',status:'active',inv:1800,imp:310000,reach:180000,clics:8200,ctr:2.65,roas:4.2,cpc:0.22,cpm:5.81,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'38'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'92'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'58'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'7560'}]}},
+      {name:'Hombres 18-35 — Deporte',status:'active',inv:1600,imp:280000,reach:162000,clics:7100,ctr:2.54,roas:3.8,cpc:0.23,cpm:5.71,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'29'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'78'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'51'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'6080'}]}},
+      {name:'Retargeting — Carrito Abandonado',status:'active',inv:980,imp:82000,reach:54000,clics:3400,ctr:4.15,roas:6.2,cpc:0.29,cpm:11.95,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'14'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'98'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'72'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'6076'}]}},
+      {name:'LAL 2% — Base Compradores',status:'paused',inv:750,imp:190000,reach:112000,clics:4100,ctr:2.16,roas:3.0,cpc:0.18,cpm:3.95,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'21'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'42'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'28'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'2250'}]}},
     ],
     ad: [
-      {name:'Video Testimonial 30s — v3',status:'active',inv:920,imp:380000,clics:8900,conv:74,ctr:2.34,roas:4.5,cpc:0.10},
-      {name:'Carrusel Productos Nuevos',status:'active',inv:840,imp:290000,clics:6800,conv:61,ctr:2.34,roas:4.1,cpc:0.12},
-      {name:'Imagen Oferta Flash — Roja',status:'ended',inv:420,imp:145000,clics:2900,conv:28,ctr:2.0,roas:2.4,cpc:0.14},
-      {name:'Reels — Unboxing Producto A',status:'active',inv:380,imp:510000,clics:4200,conv:34,ctr:0.82,roas:2.1,cpc:0.09},
+      {name:'Video Testimonial 30s — v3',status:'active',inv:920,imp:380000,reach:210000,clics:8900,ctr:2.34,roas:4.5,cpc:0.10,cpm:2.42,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'31'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'64'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'44'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'4140'}]}},
+      {name:'Carrusel Productos Nuevos',status:'active',inv:840,imp:290000,reach:168000,clics:6800,ctr:2.34,roas:4.1,cpc:0.12,cpm:2.90,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'24'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'55'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'38'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'3444'}]}},
+      {name:'Imagen Oferta Flash — Roja',status:'ended',inv:420,imp:145000,reach:88000,clics:2900,ctr:2.0,roas:2.4,cpc:0.14,cpm:2.90,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'8'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'22'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'14'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'1008'}]}},
+      {name:'Reels — Unboxing Producto A',status:'active',inv:380,imp:510000,reach:298000,clics:4200,ctr:0.82,roas:2.1,cpc:0.09,cpm:0.75,_ins:{actions:[{action_type:'onsite_conversion.messaging_conversation_started_7d',value:'11'},{action_type:'offsite_conversion.fb_pixel_initiate_checkout',value:'18'},{action_type:'offsite_conversion.fb_pixel_purchase',value:'12'}],action_values:[{action_type:'offsite_conversion.fb_pixel_purchase',value:'798'}]}},
     ]
   },
   google: {
@@ -2935,7 +3383,7 @@ function initCpcChart() {
       maintainAspectRatio:false,
       plugins:{ legend:{display:false}, datalabels:{display:false}, tooltip:{
         backgroundColor:'#16161f', borderColor:'rgba(255,255,255,0.08)', borderWidth:1, bodyColor:'#6b6b85',
-        callbacks:{ label: ctx => ' $'+ctx.parsed.y.toFixed(2) }
+        callbacks:{ label: ctx => ' $'+Number(ctx.parsed.y).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2}) }
       }},
       scales:{
         x:{display:false},
@@ -2948,33 +3396,248 @@ function initCpcChart() {
 // ════════════════════════════════════════════════
 //  TABLE
 // ════════════════════════════════════════════════
-function fmt$(v){ return '$'+v.toLocaleString(); }
-function fmtK(v){ return v>=1000?((v/1000).toFixed(0)+'K'):v.toString(); }
+function fmt$(v){ return '$'+Number(v).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function fmtK(v){ return Number(v).toLocaleString('es-MX'); }
+
+// Action types ordered by relevance for dynamic column detection
+// Maps table column labels to the EXACT same action_type arrays used by the chart (RESULT_TYPE_ACTIONS).
+// Defined after RESULT_TYPE_ACTIONS — see below. Populated in initActionPriority().
+let ACTION_PRIORITY = [];
+
+function initActionPriority() {
+  // Mirror exactly what the chart uses so table and chart are always in sync
+  ACTION_PRIORITY = [
+    ...RESULT_TYPE_ACTIONS.mensajes.map(t => ({ type: t, label: 'Mensajes', isValue: false })),
+    ...RESULT_TYPE_ACTIONS.pedidos.map(t  => ({ type: t, label: 'Pedidos',  isValue: false })),
+    ...RESULT_TYPE_ACTIONS.compras.map(t  => ({ type: t, label: 'Compras',  isValue: true  })),
+    // Additional columns available via the Columnas picker
+    { type: 'offsite_conversion.fb_pixel_lead',                  label: 'Leads',          isValue: false },
+    { type: 'lead',                                              label: 'Leads',          isValue: false },
+    { type: 'onsite_conversion.lead_grouped',                    label: 'Leads',          isValue: false },
+    { type: 'offsite_conversion.fb_pixel_complete_registration', label: 'Registros',      isValue: false },
+    { type: 'offsite_conversion.fb_pixel_add_to_cart',          label: 'Ag. al carrito', isValue: false },
+    { type: 'post_engagement',                                   label: 'Interacciones',  isValue: false },
+    { type: 'link_click',                                        label: 'Clics enlace',   isValue: false },
+    { type: 'video_view',                                        label: 'Vistas video',   isValue: false },
+  ];
+}
+
+// Sum all action types that belong to a label (same logic as the chart's countActions helper)
+function getActionValueByLabel(actions, label) {
+  let total = 0;
+  for (const def of ACTION_PRIORITY) {
+    if (def.label !== label) continue;
+    const a = (actions || []).find(x => x.action_type === def.type);
+    if (a) total += Math.round(parseFloat(a.value || 0));
+  }
+  return total;
+}
+
+// CPA: first matching type with a cost value > 0
+function cpaByLabel(costActions, label) {
+  for (const def of ACTION_PRIORITY) {
+    if (def.label !== label) continue;
+    const a = (costActions || []).find(x => x.action_type === def.type);
+    if (a) {
+      const v = parseFloat(a.value || 0);
+      if (v > 0) return v;
+    }
+  }
+  return 0;
+}
+
+// Extra optional columns the user can toggle
+const EXTRA_COLS = [
+  { id: 'imp',  label: 'Impresiones' },
+  { id: 'reach',label: 'Alcance'     },
+  { id: 'clics',label: 'Clics'       },
+  { id: 'ctr',  label: 'CTR'         },
+  { id: 'cpc',  label: 'CPC'         },
+  { id: 'cpm',  label: 'CPM'         },
+  { id: 'roas', label: 'ROAS'        },
+];
+
+// Which extra cols are currently visible (stored as Set of ids) — empty = only defaults shown
+let activeExtraCols = new Set();
+
+let tableDetectedCols = []; // resolved action-type defs for current rows
+let tableShowRoas = false;
+
+function detectTableColumns() {
+  // Columns = active result types in the chart selector (excluding 'inversion', which is always a fixed column).
+  // This keeps table and chart perfectly in sync: same metrics, same period, broken down per campaign.
+  const cols = [];
+  const seenLabels = new Set();
+  // Preserve the logical order: mensajes → pedidos → compras
+  for (const key of ['mensajes', 'pedidos', 'compras']) {
+    if (!resultTypeState.active.has(key)) continue;
+    const label = RESULT_TYPE_LABELS[key];
+    if (seenLabels.has(label)) continue;
+    seenLabels.add(label);
+    // Use the first ACTION_PRIORITY entry that matches this label as the column definition
+    const def = ACTION_PRIORITY.find(d => d.label === label);
+    if (def) cols.push({ ...def, label });
+  }
+  tableDetectedCols = cols;
+  tableShowRoas = activeExtraCols.has('roas');
+}
+
+function renderTableHeader() {
+  const thead = document.getElementById('tableHead');
+  if (!thead) return;
+
+  const extraCells = [...activeExtraCols]
+    .filter(id => id !== 'roas')
+    .map(id => {
+      const col = EXTRA_COLS.find(c => c.id === id);
+      return col ? `<th style="text-align:right">${col.label}</th>` : '';
+    }).join('');
+
+  const dynCols = tableDetectedCols.map(c => `<th style="text-align:right">${c.label}</th>`).join('');
+  const roasCol = tableShowRoas ? '<th style="text-align:right">ROAS</th>' : '';
+
+  thead.innerHTML = `<tr>
+    <th>Nombre <span class="sort-icon">↕</span></th>
+    <th>Estado</th>
+    <th>Plataforma</th>
+    <th style="text-align:right">Inversión <span class="sort-icon">↕</span></th>
+    ${dynCols}
+    ${extraCells}
+    ${roasCol}
+    <th></th>
+  </tr>`;
+}
+
+function getExtraValue(r, id) {
+  switch(id) {
+    case 'imp':   return r.imp   > 0 ? Number(r.imp).toLocaleString('es-MX')                                                   : '—';
+    case 'reach': return r.reach > 0 ? Number(r.reach).toLocaleString('es-MX')                                                 : '—';
+    case 'clics': return r.clics > 0 ? Number(r.clics).toLocaleString('es-MX')                                                 : '—';
+    case 'ctr':   return r.ctr   > 0 ? Number(r.ctr).toFixed(2)+'%'                                                            : '—';
+    case 'cpc':   return r.cpc   > 0 ? '$'+Number(r.cpc).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2}) : '—';
+    case 'cpm':   return r.cpm   > 0 ? '$'+Number(r.cpm).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2}) : '—';
+    default: return '—';
+  }
+}
 
 function renderTable() {
-  const rows = TABLE_DATA[state.tablePlatform][state.level];
-  const search = document.getElementById('tableSearch').value.toLowerCase();
-  const filtered = rows.filter(r => r.name.toLowerCase().includes(search));
-  const tb = document.getElementById('tableBody');
-  tb.innerHTML = filtered.map(r => {
-    const trend = Math.random()>0.4 ? '▲' : '▼';
-    const trendCls = trend==='▲' ? 'positive' : 'negative';
-    return `<tr>
-      <td><div class="td-name"><span class="td-name-text">${r.name}</span></div></td>
-      <td><span class="status-pill ${r.status}">${r.status==='active'?'Activo':r.status==='paused'?'Pausado':'Finalizado'}</span></td>
-      <td><span class="platform-badge ${state.tablePlatform}">${state.tablePlatform==='meta'?'Meta':state.tablePlatform==='google'?'Google':'TikTok'}</span></td>
-      <td class="td-number">${fmt$(r.inv)}</td>
-      <td class="td-number">${fmtK(r.imp)}</td>
-      <td class="td-number">${fmtK(r.clics)}</td>
-      <td class="td-number">${r.ctr.toFixed(2)}%</td>
-      <td class="td-number ${r.conv>100?'positive':''}">${r.conv}</td>
-      <td class="td-number" style="color:${r.roas>=4?'#51cf66':r.roas>=3?'#ffa94d':'#6b6b85'}">${r.roas.toFixed(1)}x</td>
-      <td class="td-number">$${r.cpc.toFixed(2)}</td>
-      <td><span class="td-number ${trendCls}" style="font-size:11px;">${trend} ${(Math.random()*15+1).toFixed(1)}%</span></td>
-      <td><div class="row-action">⋯</div></td>
+  const allRows = TABLE_DATA[state.tablePlatform][state.level];
+  const search  = document.getElementById('tableSearch').value.toLowerCase();
+  const tb      = document.getElementById('tableBody');
+  const platLabel = state.tablePlatform === 'meta' ? 'Meta' : state.tablePlatform === 'google' ? 'Google' : 'TikTok';
+  const statusLabel = s => s === 'active' ? 'Activo' : s === 'paused' ? 'Pausado' : 'Inactivo';
+
+  if (state.tablePlatform === 'meta') {
+    // Si no hay cuenta real conectada, mostrar estado vacío (no usar datos demo)
+    const hasRealAccount = getVisibleAccounts().some(a => a.isReal && a.platform === 'meta');
+    if (!hasRealAccount) {
+      detectTableColumns();
+      renderTableHeader();
+      tb.innerHTML = `<tr><td colspan="20" style="text-align:center;padding:48px 32px;color:var(--text-dim);font-size:13px;">
+        <div style="margin-bottom:8px;opacity:.5">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        Selecciona una cuenta publicitaria para ver las campañas y sus métricas
+      </td></tr>`;
+      document.getElementById('pageInfo').textContent = '';
+      return;
+    }
+
+    detectTableColumns();
+    renderTableHeader();
+
+    // Rango seleccionado (para filtrar por fecha de creación)
+    const rangeStart = cal.selStart ? cal.selStart.toISOString().slice(0,10) : null;
+    const rangeEnd   = cal.selEnd   ? cal.selEnd.toISOString().slice(0,10)   : rangeStart;
+
+    const filtered = allRows.filter(r => {
+      if (!r.name.toLowerCase().includes(search)) return false;
+      // Mostrar si tuvo gasto en el periodo
+      if (r.inv > 0) return true;
+      // O si fue creada dentro del rango seleccionado
+      if (r.createdTime && rangeStart && rangeEnd) {
+        const created = r.createdTime.slice(0,10);
+        return created >= rangeStart && created <= rangeEnd;
+      }
+      return false;
+    });
+
+    // Ordenar por inversión descendente (mayor gasto arriba)
+    filtered.sort((a, b) => b.inv - a.inv);
+
+    if (filtered.length === 0) {
+      tb.innerHTML = `<tr><td colspan="20" style="text-align:center;padding:32px;color:var(--text-dim);font-size:13px">
+        ${acctState.accounts.size === 0 ? 'Selecciona una cuenta publicitaria para ver campañas' : 'No hay campañas en el periodo seleccionado'}
+      </td></tr>`;
+      document.getElementById('pageInfo').textContent = 'Sin resultados';
+      return;
+    }
+
+    tb.innerHTML = filtered.map(r => {
+      // Default action columns (Mensajes, Pedidos, Compras) — same logic as the chart
+      const dynCells = tableDetectedCols.map(col => {
+        const val = getActionValueByLabel(r._ins?.actions, col.label);
+        const cpa = cpaByLabel(r._ins?.cost_per_action_type, col.label);
+        const tooltip = cpa > 0 ? ` title="Costo por resultado: $${cpa.toFixed(2)}"` : '';
+        return `<td class="td-number ${val > 0 ? 'positive' : ''}"${tooltip}>${val > 0 ? val.toLocaleString('es-MX') : '—'}</td>`;
+      }).join('');
+
+      // Extra optional columns
+      const extraCells = [...activeExtraCols]
+        .filter(id => id !== 'roas')
+        .map(id => `<td class="td-number">${getExtraValue(r, id)}</td>`)
+        .join('');
+
+      const roasCell = tableShowRoas
+        ? `<td class="td-number" style="color:${r.roas>=4?'#51cf66':r.roas>=2?'#ffa94d':'#6b6b85'}">${r.roas > 0 ? r.roas.toFixed(2)+'x' : '—'}</td>`
+        : '';
+
+      return `<tr>
+        <td><div class="td-name"><span class="td-name-text">${r.name}</span></div></td>
+        <td><span class="status-pill ${r.status}">${statusLabel(r.status)}</span></td>
+        <td><span class="platform-badge ${state.tablePlatform}">Meta</span></td>
+        <td class="td-number">${fmt$(r.inv)}</td>
+        ${dynCells}
+        ${extraCells}
+        ${roasCell}
+        <td><div class="row-action">⋯</div></td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('pageInfo').textContent = `Mostrando ${filtered.length} campañas con actividad en el periodo`;
+
+  } else {
+    // Google / TikTok: keep original rendering with fixed columns
+    const filtered = allRows.filter(r => r.name.toLowerCase().includes(search));
+    const thead = document.getElementById('tableHead');
+    if (thead) thead.innerHTML = `<tr>
+      <th>Nombre <span class="sort-icon">↕</span></th>
+      <th>Estado</th>
+      <th>Plataforma</th>
+      <th style="text-align:right">Inversión <span class="sort-icon">↕</span></th>
+      <th style="text-align:right">Impresiones</th>
+      <th style="text-align:right">Clics</th>
+      <th style="text-align:right">CTR</th>
+      <th style="text-align:right">Conv.</th>
+      <th style="text-align:right">ROAS</th>
+      <th style="text-align:right">CPC</th>
+      <th></th>
     </tr>`;
-  }).join('');
-  document.getElementById('pageInfo').textContent = `Mostrando 1–${filtered.length} de ${rows.length} resultados`;
+    tb.innerHTML = filtered.map(r => `<tr>
+      <td><div class="td-name"><span class="td-name-text">${r.name}</span></div></td>
+      <td><span class="status-pill ${r.status}">${statusLabel(r.status)}</span></td>
+      <td><span class="platform-badge ${state.tablePlatform}">${platLabel}</span></td>
+      <td class="td-number">${fmt$(r.inv)}</td>
+      <td class="td-number">${Number(r.imp).toLocaleString('es-MX')}</td>
+      <td class="td-number">${Number(r.clics).toLocaleString('es-MX')}</td>
+      <td class="td-number">${Number(r.ctr).toFixed(2)}%</td>
+      <td class="td-number">${Number(r.conv).toLocaleString('es-MX')}</td>
+      <td class="td-number" style="color:${r.roas>=4?'#51cf66':r.roas>=2?'#ffa94d':'#6b6b85'}">${r.roas.toFixed(2)}x</td>
+      <td class="td-number">$${Number(r.cpc).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
+      <td><div class="row-action">⋯</div></td>
+    </tr>`).join('');
+    document.getElementById('pageInfo').textContent = `Mostrando 1–${filtered.length} de ${allRows.length} resultados`;
+  }
 }
 
 // ════════════════════════════════════════════════
@@ -3050,6 +3713,36 @@ document.getElementById('levelTabs').addEventListener('click', e => {
 
 // Search
 document.getElementById('tableSearch').addEventListener('input', () => renderTable());
+
+// ── Column picker ─────────────────────────────────────────────────────────────
+(function initColPicker() {
+  const btn      = document.getElementById('colPickerBtn');
+  const dropdown = document.getElementById('colPickerDropdown');
+
+  // Build checkboxes for each EXTRA_COL
+  dropdown.innerHTML += EXTRA_COLS.map(col => `
+    <label style="display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer;font-size:13px;color:var(--text)">
+      <input type="checkbox" data-col="${col.id}" ${activeExtraCols.has(col.id) ? 'checked' : ''}
+             style="accent-color:#7c6cfc;width:14px;height:14px;cursor:pointer;">
+      ${col.label}
+    </label>`).join('');
+
+  dropdown.addEventListener('change', e => {
+    const cb = e.target.closest('[data-col]');
+    if (!cb) return;
+    const id = cb.dataset.col;
+    if (cb.checked) activeExtraCols.add(id); else activeExtraCols.delete(id);
+    renderTable();
+  });
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+  });
+
+  document.addEventListener('click', () => { dropdown.style.display = 'none'; });
+  dropdown.addEventListener('click', e => e.stopPropagation());
+})();
 
 // Nav items (visual only)
 document.querySelectorAll('.nav-item').forEach(item => {
@@ -3325,7 +4018,6 @@ document.getElementById('calApply').addEventListener('click', () => {
     const label = fmtDateShort(cal.selStart) + (dateKey(cal.selStart)===dateKey(cal.selEnd) ? '' : ' – '+fmtDateShort(cal.selEnd));
     document.getElementById('dateDisplay').textContent = label;
     updateAccountMetrics();
-    if (resultTypeState && resultTypeState.active) loadResultTypeData();
   }
   document.getElementById('datePickerPanel').classList.remove('open');
 });
@@ -3369,7 +4061,10 @@ document.addEventListener('click', () => {
 
 // Portfolio/account data — populated from Meta API after connection, or demo data as fallback
 let PORTFOLIOS = [];
-let acctLoadingMetrics = false; // prevent concurrent fetches
+let acctLoadingMetrics = false;
+let _pendingMetricsUpdate = false;
+let _chartReqId = 0;
+let _tableReqId = 0;
 
 // Demo data shown before any real account is connected
 function buildDemoPortfolios() {
@@ -3461,6 +4156,9 @@ function resetMetricCards() {
 }
 
 async function updateAccountMetrics() {
+  if (document.getElementById('page-analitica')?.classList.contains('active')) {
+    renderAnaliticaTable();
+  }
   if (acctState.portfolios.size === 0 || acctState.accounts.size === 0) {
     resetMetricCards();
     updateMainChart();
@@ -3472,8 +4170,19 @@ async function updateAccountMetrics() {
     updateResultTypeDropdownUI();
   }
 
-  if (acctLoadingMetrics) return;
+  if (acctLoadingMetrics) {
+    _pendingMetricsUpdate = true;
+    // Still kick off chart/table immediately for the new selection
+    loadResultTypeData();
+    fetchTableDataForSelectedAccount();
+    return;
+  }
   acctLoadingMetrics = true;
+  _pendingMetricsUpdate = false;
+
+  // Fire chart and table immediately — don't wait for spend fetch
+  loadResultTypeData();
+  fetchTableDataForSelectedAccount();
 
   try {
     const start = cal.selStart || new Date();
@@ -3550,86 +4259,165 @@ async function updateAccountMetrics() {
     }
   } finally {
     acctLoadingMetrics = false;
+    if (_pendingMetricsUpdate) {
+      _pendingMetricsUpdate = false;
+      updateAccountMetrics();
+    }
+  }
+}
+
+async function fetchTableDataForSelectedAccount() {
+  if (!metaAPI) return;
+  const selectedAccount = getVisibleAccounts().find(a => a.isReal && a.platform === 'meta');
+  if (!selectedAccount) {
+    if (state.tablePlatform === 'meta') renderTable();
+    return;
   }
 
-  // Sync chart with the selected account and date range
-  loadResultTypeData();
+  const myReqId = ++_tableReqId;
+
+  // Limpiar datos anteriores y mostrar loading inmediatamente
+  TABLE_DATA.meta.campaign = [];
+  TABLE_DATA.meta.adset    = [];
+  TABLE_DATA.meta.ad       = [];
+  if (state.tablePlatform === 'meta') showTableLoading();
+
+  const start = cal.selStart || new Date();
+  const end   = cal.selEnd   || start;
+  const since = start.toISOString().slice(0, 10);
+  const until = end.toISOString().slice(0, 10);
+
+  // Misma lógica que el gráfico: rango ≥ 36 meses → date_preset=maximum
+  const diffMonths = (new Date(until).getFullYear() - new Date(since).getFullYear()) * 12
+                   + (new Date(until).getMonth()    - new Date(since).getMonth());
+  const useMax = diffMonths >= 36;
+
+  try {
+    const [campRes, adsetRes, adRes] = await Promise.all([
+      metaAPI.getCampaigns(selectedAccount.id, since, until, useMax),
+      metaAPI.getAdSets(selectedAccount.id, since, until, useMax),
+      metaAPI.getAds(selectedAccount.id, since, until, useMax)
+    ]);
+
+    if (myReqId !== _tableReqId) return;
+
+    TABLE_DATA.meta.campaign = (campRes.data  || []).map(metaMapTableRow);
+    TABLE_DATA.meta.adset    = (adsetRes.data || []).map(metaMapTableRow);
+    TABLE_DATA.meta.ad       = (adRes.data    || []).map(metaMapTableRow);
+
+    if (state.tablePlatform === 'meta') renderTable();
+  } catch(err) {
+    if (myReqId !== _tableReqId) return;
+    console.warn('[Table sync]', err.message);
+    if (state.tablePlatform === 'meta') {
+      const tb = document.getElementById('tableBody');
+      if (tb) tb.innerHTML = `<tr><td colspan="20" style="text-align:center;padding:32px;color:var(--text-dim);font-size:13px;">
+        Error al cargar campañas. Verifica tu conexión con Meta Ads.
+      </td></tr>`;
+      document.getElementById('pageInfo').textContent = '';
+    }
+  }
+}
+
+function showTableLoading() {
+  const tb = document.getElementById('tableBody');
+  if (!tb) return;
+  tb.innerHTML = `<tr><td colspan="20" style="text-align:center;padding:48px 32px;">
+    <div style="display:inline-flex;align-items:center;gap:10px;color:var(--text-dim);font-size:13px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+      Cargando campañas...
+    </div>
+  </td></tr>`;
+  document.getElementById('pageInfo').textContent = '';
 }
 
 // ── Render portfolio & account lists ──────────────────
 function renderPortfolioList() {
-  const container = document.getElementById('portfolioList');
-  if (!container) return;
-  if (PORTFOLIOS.length === 0) {
-    container.innerHTML = '<div style="padding:14px;font-size:12px;color:var(--text-dim);text-align:center">Conecta Meta Ads en<br>Configuración para ver tus cuentas</div>';
-    updatePortfolioBtnLabel();
-    return;
-  }
-  container.innerHTML = PORTFOLIOS.map(p => {
-    const sel = acctState.portfolios.has(p.id);
-    const accountCount = p.accounts.length;
-    const demoTag = p.isDemo ? ' <span style="font-size:10px;color:var(--warning);opacity:.7">demo</span>' : '';
-    return `<div class="acct-option ${sel ? 'selected' : ''}" onclick="togglePortfolio('${p.id}')">
-      <div class="acct-check">${sel ? '✓' : ''}</div>
-      <div>
-        <div style="font-size:13px;color:var(--text)">${p.name}${demoTag}</div>
-        <div style="font-size:11px;color:var(--text-dim);margin-top:1px">${accountCount} cuenta${accountCount !== 1 ? 's' : ''}</div>
-      </div>
-    </div>`;
-  }).join('');
+  ['portfolioList', 'analiticaPortfolioList'].forEach(containerId => {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    if (PORTFOLIOS.length === 0) {
+      container.innerHTML = '<div style="padding:14px;font-size:12px;color:var(--text-dim);text-align:center">Conecta Meta Ads en<br>Configuración para ver tus cuentas</div>';
+      return;
+    }
+    container.innerHTML = PORTFOLIOS.map(p => {
+      const sel = acctState.portfolios.has(p.id);
+      const accountCount = p.accounts.length;
+      const demoTag = p.isDemo ? ' <span style="font-size:10px;color:var(--warning);opacity:.7">demo</span>' : '';
+      return `<div class="acct-option ${sel ? 'selected' : ''}" onclick="togglePortfolio('${p.id}')">
+        <div class="acct-check">${sel ? '✓' : ''}</div>
+        <div>
+          <div style="font-size:13px;color:var(--text)">${p.name}${demoTag}</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:1px">${accountCount} cuenta${accountCount !== 1 ? 's' : ''}</div>
+        </div>
+      </div>`;
+    }).join('');
+  });
   updatePortfolioBtnLabel();
 }
 
 function renderAccountList() {
-  const container = document.getElementById('accountList');
-  if (!container) return;
   const activePfs = PORTFOLIOS.filter(p => acctState.portfolios.has(p.id));
-  if (!activePfs.length) {
-    container.innerHTML = '<div style="padding:12px 14px;font-size:12px;color:var(--text-dim)">Selecciona un portafolio primero</div>';
-    return;
-  }
-  const platformIcon = { 
-    meta: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>', 
-    google: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FBBC05"/><path d="M6 12l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>', 
-    tiktok: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="12" fill="#010101"/><path d="M14.04 5.7c.08.68.22 1.3.45 1.87.22.56.54 1.07.95 1.5.41.44.92.79 1.54 1.05v2.1c-.62-.07-1.22-.22-1.79-.47-.58-.25-1.1-.58-1.56-.97v5.17c0 .78-.14 1.49-.42 2.14a4.83 4.83 0 01-1.18 1.68c-.5.46-1.1.82-1.78 1.07-.68.25-1.42.38-2.21.38-.79 0-1.53-.12-2.22-.35a5.3 5.3 0 01-1.82-1.01 4.76 4.76 0 01-1.22-1.62c-.29-.65-.44-1.37-.44-2.16 0-.79.15-1.52.44-2.17a4.9 4.9 0 011.22-1.66 5.5 5.5 0 011.83-1.04c.69-.24 1.43-.36 2.21-.36.28 0 .55.02.82.05V14.6a2.3 2.3 0 00-.82-.15c-.35 0-.68.06-.98.17a2.4 2.4 0 00-.79.49c-.22.22-.4.48-.52.78a2.7 2.7 0 00-.19 1.03c0 .38.06.73.19 1.04.13.3.3.57.52.78.23.22.49.39.79.51.3.12.63.18.98.18.35 0 .68-.06.99-.18.3-.12.57-.29.8-.51.23-.22.41-.49.54-.8.13-.31.2-.66.2-1.03V5.7h2.17z" fill="#00f5d4"/></svg>' 
+  const platformIcon = {
+    meta: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+    google: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FBBC05"/><path d="M6 12l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    tiktok: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="12" fill="#010101"/><path d="M14.04 5.7c.08.68.22 1.3.45 1.87.22.56.54 1.07.95 1.5.41.44.92.79 1.54 1.05v2.1c-.62-.07-1.22-.22-1.79-.47-.58-.25-1.1-.58-1.56-.97v5.17c0 .78-.14 1.49-.42 2.14a4.83 4.83 0 01-1.18 1.68c-.5.46-1.1.82-1.78 1.07-.68.25-1.42.38-2.21.38-.79 0-1.53-.12-2.22-.35a5.3 5.3 0 01-1.82-1.01 4.76 4.76 0 01-1.22-1.62c-.29-.65-.44-1.37-.44-2.16 0-.79.15-1.52.44-2.17a4.9 4.9 0 011.22-1.66 5.5 5.5 0 011.83-1.04c.69-.24 1.43-.36 2.21-.36.28 0 .55.02.82.05V14.6a2.3 2.3 0 00-.82-.15c-.35 0-.68.06-.98.17a2.4 2.4 0 00-.79.49c-.22.22-.4.48-.52.78a2.7 2.7 0 00-.19 1.03c0 .38.06.73.19 1.04.13.3.3.57.52.78.23.22.49.39.79.51.3.12.63.18.98.18.35 0 .68-.06.99-.18.3-.12.57-.29.8-.51.23-.22.41-.49.54-.8.13-.31.2-.66.2-1.03V5.7h2.17z" fill="#00f5d4"/></svg>'
   };
-  container.innerHTML = activePfs.map(p =>
-    `<div style="padding:8px 14px 2px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-dim)">${p.name}</div>` +
-    p.accounts.map(a => {
-      const sel = acctState.accounts.has(a.id);
-      return `<div class="acct-option ${sel ? 'selected' : ''}" onclick="toggleAccount('${a.id}')">
-        <div class="acct-check">${sel ? '✓' : ''}</div>
-        <span style="display:flex;align-items:center;">${platformIcon[a.platform] || ''}</span>
-        <div style="font-size:13px;color:var(--text)">${a.name}</div>
-      </div>`;
-    }).join('')
-  ).join('');
+  ['accountList', 'analiticaAccountList'].forEach(containerId => {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    if (!activePfs.length) {
+      container.innerHTML = '<div style="padding:12px 14px;font-size:12px;color:var(--text-dim)">Selecciona un portafolio primero</div>';
+      return;
+    }
+    container.innerHTML = activePfs.map(p =>
+      `<div style="padding:8px 14px 2px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-dim)">${p.name}</div>` +
+      p.accounts.map(a => {
+        const sel = acctState.accounts.has(a.id);
+        return `<div class="acct-option ${sel ? 'selected' : ''}" onclick="toggleAccount('${a.id}')">
+          <div class="acct-check">${sel ? '✓' : ''}</div>
+          <span style="display:flex;align-items:center;">${platformIcon[a.platform] || ''}</span>
+          <div style="font-size:13px;color:var(--text)">${a.name}</div>
+        </div>`;
+      }).join('')
+    ).join('');
+  });
   updateAccountBtnLabel();
 }
 
 function updatePortfolioBtnLabel() {
-  const el = document.getElementById('portfolioBtnLabel');
-  if (!el) return;
   const pf = PORTFOLIOS.find(p => acctState.portfolios.has(p.id));
   const isDemo = PORTFOLIOS.every(p => p.isDemo);
   const suffix = isDemo ? ' (demo)' : '';
-  el.textContent = pf ? pf.name + suffix : 'Seleccionar portafolio';
+  const label = pf ? pf.name + suffix : 'Seleccionar portafolio';
+  ['portfolioBtnLabel', 'analiticaPortfolioBtnLabel'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = label;
+  });
 }
 
 function updateAccountBtnLabel() {
-  const el = document.getElementById('accountBtnLabel');
-  if (!el) return;
   const allAccts = PORTFOLIOS.filter(p => acctState.portfolios.has(p.id)).flatMap(p => p.accounts);
   const selected = allAccts.find(a => acctState.accounts.has(a.id));
-  el.textContent = selected ? selected.name : 'Seleccionar cuenta';
+  const label = selected ? selected.name : 'Seleccionar cuenta';
+  ['accountBtnLabel', 'analiticaAccountBtnLabel'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = label;
+  });
+}
+
+function syncAnaliticaSelectorLabels() {
+  updatePortfolioBtnLabel();
+  updateAccountBtnLabel();
 }
 
 function togglePortfolio(pfId) {
   // Single-select: clear everything and select only the clicked portfolio
+  const wasSelected = acctState.portfolios.has(pfId);
   acctState.portfolios.clear();
   acctState.accounts.clear();
 
-  if (acctState.portfolios.has(pfId)) {
+  if (wasSelected) {
     // Was already selected → deselect (leave empty)
   } else {
     acctState.portfolios.add(pfId);
@@ -3687,10 +4475,324 @@ function toggleAcctDropdown(id, e) {
   document.querySelectorAll('.acct-dropdown').forEach(d => d.classList.remove('open'));
   if (!wasOpen) {
     panel.classList.add('open');
-    if (id === 'portfolioDropdown') renderPortfolioList();
-    if (id === 'accountDropdown')   renderAccountList();
+    if (id === 'portfolioDropdown' || id === 'analiticaPortfolioDropdown') renderPortfolioList();
+    if (id === 'accountDropdown'   || id === 'analiticaAccountDropdown')   renderAccountList();
   }
 }
+
+// ════════════════════════════════════════════════
+//  ADS MANAGER — Analíticas (Campañas > Conjuntos > Anuncios)
+// ════════════════════════════════════════════════
+const ams = {
+  // Navigation state
+  level: 'campaign',              // 'campaign' | 'adset' | 'ad'
+  campaignId:   null,
+  campaignName: null,
+  adsetId:      null,
+  adsetName:    null,
+  // Data (all loaded at once, filtered client-side)
+  data: { campaign: [], adset: [], ad: [] },
+  // Selection
+  checked: new Set(),
+  // Pagination
+  page: 1,
+  perPage: 25,
+  loading: false
+};
+
+// ── Icons ──────────────────────────────────────
+const AMS_ICON = {
+  campaign: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18v4H3zM3 10h18v4H3zM3 17h18v4H3z"/></svg>`,
+  adset:    `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+  ad:       `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>`
+};
+
+// ── Format helpers ─────────────────────────────
+const amsFmt  = n => (!n && n !== 0) ? '—' : '$' + Number(n).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
+const amsFmtN = n => (!n && n !== 0) ? '—' : Number(n).toLocaleString('es-MX');
+const amsFmtP = n => (!n && n !== 0) ? '—' : Number(n).toFixed(2) + '%';
+const amsFmtC = n => (!n && n !== 0) ? '—' : '$' + Number(n).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+// ── Load all data from API ─────────────────────
+async function renderAnaliticaTable() {
+  if (ams.loading) return;
+  const selectedAccount = getVisibleAccounts().find(a => a.isReal && a.platform === 'meta');
+  const demoAccount     = getVisibleAccounts().find(a => a.isDemo);
+
+  if (!selectedAccount && !demoAccount) {
+    ams.data = { campaign: [], adset: [], ad: [] };
+    amsRenderRows();
+    return;
+  }
+
+  ams.loading = true;
+  amsShowLoading();
+
+  try {
+    if (selectedAccount && metaAPI) {
+      const [campRes, adsetRes, adRes] = await Promise.all([
+        metaAPI.getCampaigns(selectedAccount.id, null, null, true),
+        metaAPI.getAdSets(selectedAccount.id, null, null, true),
+        metaAPI.getAds(selectedAccount.id, null, null, true)
+      ]);
+      ams.data.campaign = (campRes.data  || []).map(metaMapTableRow);
+      ams.data.adset    = (adsetRes.data || []).map(metaMapTableRow);
+      ams.data.ad       = (adRes.data    || []).map(metaMapTableRow);
+    } else {
+      ams.data = buildDemoAmsData();
+    }
+  } catch(e) {
+    document.getElementById('amsBody').innerHTML = `<tr><td colspan="12" class="ams-empty" style="color:var(--danger)">Error al cargar datos. Verifica la conexión con Meta Ads.</td></tr>`;
+    ams.loading = false;
+    return;
+  }
+
+  ams.loading = false;
+  ams.page = 1;
+  ams.checked.clear();
+  amsRenderRows();
+}
+
+// ── Demo data with parent IDs ──────────────────
+function buildDemoAmsData() {
+  const campaigns = [
+    { id:'dc1', name:'Mensajes — Prospección Fría',  status:'active',  inv:4820, imp:142000, clics:3200, reach:89000, ctr:2.25, cpm:33.9, cpc:1.51, conv:241 },
+    { id:'dc2', name:'Remarketing Activo 7 días',    status:'active',  inv:2310, imp:61000,  clics:1820, reach:38000, ctr:2.98, cpm:37.8, cpc:1.27, conv:187 },
+    { id:'dc3', name:'Conversiones — Compras',       status:'paused',  inv:1980, imp:54000,  clics:980,  reach:42000, ctr:1.81, cpm:36.6, cpc:2.02, conv:94  },
+    { id:'dc4', name:'Prospección Lookalike 3%',     status:'active',  inv:3150, imp:98000,  clics:2100, reach:72000, ctr:2.14, cpm:32.1, cpc:1.50, conv:136 },
+    { id:'dc5', name:'Retargeting Carrito Abandonado',status:'paused', inv:890,  imp:24000,  clics:640,  reach:18000, ctr:2.67, cpm:37.0, cpc:1.39, conv:61  }
+  ];
+  const adsets = [
+    { id:'das1', campaignId:'dc1', name:'Mujeres 25-44 — Intereses',  status:'active', inv:2410, imp:71000, clics:1600, reach:44500, ctr:2.25, cpm:33.9, cpc:1.51, conv:121 },
+    { id:'das2', campaignId:'dc1', name:'Hombres 25-44 — Intereses',  status:'active', inv:2410, imp:71000, clics:1600, reach:44500, ctr:2.25, cpm:33.9, cpc:1.51, conv:120 },
+    { id:'das3', campaignId:'dc2', name:'Visitantes Web 7d',          status:'active', inv:1200, imp:31500, clics:940,  reach:19500, ctr:2.98, cpm:38.1, cpc:1.28, conv:97  },
+    { id:'das4', campaignId:'dc2', name:'Interacción Instagram 7d',   status:'active', inv:1110, imp:29500, clics:880,  reach:18500, ctr:2.98, cpm:37.6, cpc:1.26, conv:90  },
+    { id:'das5', campaignId:'dc3', name:'Lookalike 1% Compradores',   status:'paused', inv:1980, imp:54000, clics:980,  reach:42000, ctr:1.81, cpm:36.6, cpc:2.02, conv:94  },
+    { id:'das6', campaignId:'dc4', name:'Lookalike 1% — Mex',        status:'active', inv:1580, imp:49000, clics:1050, reach:36000, ctr:2.14, cpm:32.2, cpc:1.50, conv:68  },
+    { id:'das7', campaignId:'dc4', name:'Lookalike 3% — Mex',        status:'active', inv:1570, imp:49000, clics:1050, reach:36000, ctr:2.14, cpm:32.0, cpc:1.50, conv:68  },
+    { id:'das8', campaignId:'dc5', name:'Carrito Abandonado — Email', status:'paused', inv:890,  imp:24000, clics:640,  reach:18000, ctr:2.67, cpm:37.0, cpc:1.39, conv:61  }
+  ];
+  const ads = [
+    { id:'da1', campaignId:'dc1', adsetId:'das1', name:'Video 15s — Beneficios',     status:'active', inv:1200, imp:35500, clics:800, reach:22000, ctr:2.25, cpm:33.8, cpc:1.50, conv:60 },
+    { id:'da2', campaignId:'dc1', adsetId:'das1', name:'Carrusel — Testimonios',      status:'active', inv:1210, imp:35500, clics:800, reach:22500, ctr:2.25, cpm:34.1, cpc:1.51, conv:61 },
+    { id:'da3', campaignId:'dc1', adsetId:'das2', name:'Imagen — Oferta Flash',       status:'active', inv:1200, imp:35500, clics:800, reach:22000, ctr:2.25, cpm:33.8, cpc:1.50, conv:60 },
+    { id:'da4', campaignId:'dc1', adsetId:'das2', name:'Story — Countdown',           status:'active', inv:1210, imp:35500, clics:800, reach:22500, ctr:2.25, cpm:34.1, cpc:1.51, conv:60 },
+    { id:'da5', campaignId:'dc2', adsetId:'das3', name:'Reels — Producto destacado',  status:'active', inv:620, imp:16000, clics:480, reach:10000, ctr:3.00, cpm:38.8, cpc:1.29, conv:50 },
+    { id:'da6', campaignId:'dc2', adsetId:'das3', name:'Imagen — CTA Directo',        status:'active', inv:580, imp:15500, clics:460, reach:9500,  ctr:2.97, cpm:37.4, cpc:1.26, conv:47 },
+    { id:'da7', campaignId:'dc2', adsetId:'das4', name:'Video 30s — Historia marca',  status:'active', inv:555, imp:14750, clics:440, reach:9250,  ctr:2.98, cpm:37.6, cpc:1.26, conv:45 },
+    { id:'da8', campaignId:'dc2', adsetId:'das4', name:'Carrusel — Colección',        status:'active', inv:555, imp:14750, clics:440, reach:9250,  ctr:2.98, cpm:37.6, cpc:1.26, conv:45 },
+    { id:'da9', campaignId:'dc3', adsetId:'das5', name:'Anuncio Compra Directa',      status:'paused', inv:1980, imp:54000, clics:980, reach:42000, ctr:1.81, cpm:36.6, cpc:2.02, conv:94 }
+  ];
+  return { campaign: campaigns, adset: adsets, ad: ads };
+}
+
+// ── Get rows for current navigation level ──────
+function amsGetCurrentRows() {
+  if (ams.level === 'campaign') return ams.data.campaign;
+  if (ams.level === 'adset')   return ams.data.adset.filter(r => r.campaignId === ams.campaignId);
+  if (ams.level === 'ad')      return ams.data.ad.filter(r => r.adsetId === ams.adsetId);
+  return [];
+}
+
+// ── Show loading spinner ───────────────────────
+function amsShowLoading() {
+  const b = document.getElementById('amsBody');
+  if (b) b.innerHTML = `<tr><td colspan="12" class="ams-loading">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="animation:spin 1s linear infinite;margin-right:8px;vertical-align:middle"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+    Cargando datos...
+  </td></tr>`;
+}
+
+// ── Render table rows ──────────────────────────
+function amsRenderRows() {
+  const body = document.getElementById('amsBody');
+  if (!body) return;
+
+  const all = amsGetCurrentRows();
+  const search = (document.getElementById('amsSearch')?.value || '').toLowerCase();
+  const filtered = search ? all.filter(r => r.name.toLowerCase().includes(search)) : all;
+
+  // Update title & breadcrumb
+  amsUpdateBreadcrumb();
+  amsUpdateTitle();
+
+  if (!filtered.length) {
+    const noAcct = ams.data.campaign.length === 0 && !ams.loading;
+    body.innerHTML = `<tr><td colspan="12" class="ams-empty">${noAcct ? 'Selecciona una cuenta publicitaria para ver las campañas' : 'Sin resultados'}</td></tr>`;
+    document.getElementById('amsPagination').style.display = 'none';
+    amsUpdateBulkBar();
+    return;
+  }
+
+  // Pagination
+  const total = filtered.length;
+  const totalPages = Math.ceil(total / ams.perPage);
+  if (ams.page > totalPages) ams.page = 1;
+  const start = (ams.page - 1) * ams.perPage;
+  const pageRows = filtered.slice(start, start + ams.perPage);
+
+  const isDrillable = ams.level !== 'ad';
+
+  body.innerHTML = pageRows.map(r => {
+    const checked = ams.checked.has(r.id || r.name);
+    const key = r.id || r.name;
+    return `<tr class="${checked ? 'ams-row-checked' : ''}" data-key="${key}">
+      <td><input type="checkbox" class="ams-cb" ${checked ? 'checked' : ''} onchange="amsToggleRow('${key}', this.checked)"></td>
+      <td><span class="ams-row-icon">${AMS_ICON[ams.level]}</span></td>
+      <td>
+        <div class="ams-name-cell">
+          <span class="ams-name-link${isDrillable ? '' : ' no-drill'}"
+            ${isDrillable ? `onclick="amsDrillDown('${key}', '${r.name.replace(/'/g,"&#39;")}')"` : ''}
+            title="${r.name.replace(/"/g,'&quot;')}">${r.name}</span>
+        </div>
+      </td>
+      <td>
+        <span class="ams-status-pill ${r.status}">
+          ${r.status === 'active' ? '● Activa' : r.status === 'paused' ? '⏸ Pausada' : '✕ Finalizada'}
+        </span>
+      </td>
+      <td class="ams-metric">${amsFmt(r.inv)}</td>
+      <td class="ams-metric dim">${amsFmtN(r.reach)}</td>
+      <td class="ams-metric dim">${amsFmtN(r.imp)}</td>
+      <td class="ams-metric dim">${amsFmtN(r.clics)}</td>
+      <td class="ams-metric dim">${amsFmtP(r.ctr)}</td>
+      <td class="ams-metric dim">${amsFmtC(r.cpm)}</td>
+      <td class="ams-metric dim">${amsFmtC(r.cpc)}</td>
+      <td class="ams-metric dim">${amsFmtN(r.conv)}</td>
+    </tr>`;
+  }).join('');
+
+  // Pagination controls
+  const pi = document.getElementById('amsPageInfo');
+  const pb = document.getElementById('amsPageBtns');
+  const pag = document.getElementById('amsPagination');
+  pag.style.display = 'flex';
+  if (pi) pi.textContent = `Mostrando ${start+1}–${Math.min(start+ams.perPage, total)} de ${total}`;
+  if (pb) {
+    pb.innerHTML = '';
+    const maxBtns = 5;
+    let s2 = Math.max(1, ams.page - 2), e2 = Math.min(totalPages, s2 + maxBtns - 1);
+    if (s2 > 1) pb.innerHTML += `<button class="ams-page-btn" onclick="amsGoPage(1)">1</button>${s2>2?'<span style="color:var(--text-dim);font-size:11px;padding:0 2px">…</span>':''}`;
+    for (let i = s2; i <= e2; i++) {
+      pb.innerHTML += `<button class="ams-page-btn${i===ams.page?' active':''}" onclick="amsGoPage(${i})">${i}</button>`;
+    }
+    if (e2 < totalPages) pb.innerHTML += `${e2<totalPages-1?'<span style="color:var(--text-dim);font-size:11px;padding:0 2px">…</span>':''}<button class="ams-page-btn" onclick="amsGoPage(${totalPages})">${totalPages}</button>`;
+  }
+
+  // "Select all" checkbox state
+  const chkAll = document.getElementById('amsCheckAll');
+  if (chkAll) {
+    const pageKeys = pageRows.map(r => r.id || r.name);
+    const allChecked = pageKeys.every(k => ams.checked.has(k));
+    chkAll.checked = allChecked && pageRows.length > 0;
+    chkAll.indeterminate = !allChecked && pageKeys.some(k => ams.checked.has(k));
+  }
+
+  amsUpdateBulkBar();
+}
+
+function amsGoPage(p) { ams.page = p; amsRenderRows(); }
+
+// ── Drill-down navigation ──────────────────────
+function amsDrillDown(id, name) {
+  if (ams.level === 'campaign') {
+    ams.campaignId   = id;
+    ams.campaignName = name;
+    ams.level = 'adset';
+  } else if (ams.level === 'adset') {
+    ams.adsetId   = id;
+    ams.adsetName = name;
+    ams.level = 'ad';
+  }
+  ams.page = 1;
+  ams.checked.clear();
+  amsRenderRows();
+}
+
+function amsNavTo(level) {
+  if (level === 'campaign') { ams.level = 'campaign'; ams.campaignId = null; ams.campaignName = null; ams.adsetId = null; ams.adsetName = null; }
+  if (level === 'adset')    { ams.level = 'adset';    ams.adsetId = null;    ams.adsetName = null; }
+  ams.page = 1;
+  ams.checked.clear();
+  amsRenderRows();
+}
+
+// ── Breadcrumb ────────────────────────────────
+function amsUpdateBreadcrumb() {
+  const bc = document.getElementById('amsBreadcrumb');
+  if (!bc) return;
+  let html = '';
+  if (ams.level === 'campaign') {
+    html = `<span class="ams-bc-current">Campañas</span>`;
+  } else if (ams.level === 'adset') {
+    html = `<span class="ams-bc-item" onclick="amsNavTo('campaign')">Campañas</span>
+            <span class="ams-bc-sep">›</span>
+            <span class="ams-bc-current">${ams.campaignName || ''}</span>
+            <span class="ams-bc-sep" style="margin-left:6px">— Conjuntos de anuncios</span>`;
+  } else if (ams.level === 'ad') {
+    html = `<span class="ams-bc-item" onclick="amsNavTo('campaign')">Campañas</span>
+            <span class="ams-bc-sep">›</span>
+            <span class="ams-bc-item" onclick="amsNavTo('adset')">${ams.campaignName || ''}</span>
+            <span class="ams-bc-sep">›</span>
+            <span class="ams-bc-current">${ams.adsetName || ''}</span>
+            <span class="ams-bc-sep" style="margin-left:6px">— Anuncios</span>`;
+  }
+  bc.innerHTML = html;
+}
+
+function amsUpdateTitle() {
+  const t = document.getElementById('amsTitle');
+  if (!t) return;
+  const map = { campaign: 'Campañas', adset: 'Conjuntos de anuncios', ad: 'Anuncios' };
+  t.textContent = map[ams.level] || 'Campañas';
+}
+
+// ── Checkboxes & bulk ─────────────────────────
+function amsToggleRow(key, checked) {
+  if (checked) ams.checked.add(key);
+  else ams.checked.delete(key);
+  const row = document.querySelector(`tr[data-key="${CSS.escape(key)}"]`);
+  if (row) row.classList.toggle('ams-row-checked', checked);
+  amsUpdateBulkBar();
+  const chkAll = document.getElementById('amsCheckAll');
+  if (chkAll) {
+    const all = amsGetCurrentRows();
+    const search = (document.getElementById('amsSearch')?.value || '').toLowerCase();
+    const filtered = search ? all.filter(r => r.name.toLowerCase().includes(search)) : all;
+    const pageRows = filtered.slice((ams.page-1)*ams.perPage, ams.page*ams.perPage);
+    const pageKeys = pageRows.map(r => r.id || r.name);
+    chkAll.checked = pageKeys.every(k => ams.checked.has(k));
+    chkAll.indeterminate = !chkAll.checked && pageKeys.some(k => ams.checked.has(k));
+  }
+}
+
+function amsToggleAll(checked) {
+  const all = amsGetCurrentRows();
+  const search = (document.getElementById('amsSearch')?.value || '').toLowerCase();
+  const filtered = search ? all.filter(r => r.name.toLowerCase().includes(search)) : all;
+  const pageRows = filtered.slice((ams.page-1)*ams.perPage, ams.page*ams.perPage);
+  pageRows.forEach(r => {
+    const key = r.id || r.name;
+    if (checked) ams.checked.add(key);
+    else ams.checked.delete(key);
+    const row = document.querySelector(`tr[data-key="${CSS.escape(key)}"]`);
+    if (row) row.classList.toggle('ams-row-checked', checked);
+  });
+  amsUpdateBulkBar();
+}
+
+function amsUpdateBulkBar() {
+  const bar = document.getElementById('amsBulkBar');
+  const cnt = document.getElementById('amsBulkCount');
+  if (!bar) return;
+  const n = ams.checked.size;
+  bar.classList.toggle('visible', n > 0);
+  if (cnt) cnt.textContent = `${n} seleccionado${n !== 1 ? 's' : ''}`;
+}
+
+function amsBulkActivate()  { showToast('success', '✓', `${ams.checked.size} elemento(s) activado(s)`); }
+function amsBulkPause()     { showToast('info',    '⏸', `${ams.checked.size} elemento(s) pausado(s)`); }
+function amsBulkDeselect()  { ams.checked.clear(); amsRenderRows(); }
 
 // Close dropdowns on outside click
 document.addEventListener('click', () => {
@@ -3736,6 +4838,9 @@ const RESULT_TYPE_LABELS = {
 // dailyByCampaign: array of { date, label, total, campaigns:[{name,value}] } sorted by date
 let resultTypeState = { active: new Set(['inversion', 'mensajes', 'pedidos', 'compras']), loading: false, dailyByCampaign: [], totals: {}, totalSpend: 0 };
 
+// Initialize ACTION_PRIORITY now that RESULT_TYPE_ACTIONS is defined
+initActionPriority();
+
 function toggleResultTypeDropdown(e) {
   if (e) e.stopPropagation();
   const dd = document.getElementById('resultTypeDropdown');
@@ -3762,7 +4867,10 @@ function setResultType(type, label) {
   }
   
   updateResultTypeDropdownUI();
-  
+
+  // Keep the campaign table in sync: it shows the same metrics as the chart, per campaign
+  if (state.tablePlatform === 'meta') renderTable();
+
   if (resultTypeState.active.size > 0) {
     loadResultTypeData();
   } else {
@@ -3812,6 +4920,8 @@ async function loadResultTypeData() {
     return;
   }
 
+  const myReqId = ++_chartReqId;
+
   const start = cal.selStart || new Date();
   const end   = cal.selEnd   || start;
   const since = start.toISOString().slice(0, 10);
@@ -3835,8 +4945,18 @@ async function loadResultTypeData() {
 
     // Use the single selected real Meta account
     const selectedAccount = getVisibleAccounts().find(a => a.isReal && a.platform === 'meta');
-    const accountId = selectedAccount ? selectedAccount.id : metaAPI.adAccountId;
+    if (!selectedAccount) {
+      resultTypeState.dailyByCampaign = [];
+      resultTypeState.totals = {};
+      resultTypeState.totalSpend = 0;
+      applyResultTypeToMainChart([]);
+      return;
+    }
+    const accountId = selectedAccount.id;
     const rows = await metaAPI.fetchAllPages(`${accountId}/insights`, params);
+
+    // Discard if a newer request has already started
+    if (myReqId !== _chartReqId) return;
 
     // Group by date: { [date]: { label, total, campaigns:{[name]:count} } }
     const MONTHS_ES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -4004,7 +5124,7 @@ function applyResultTypeToMainChart(sorted) {
   };
   
   mainChart.options.plugins.legend.display = datasets.length > 1;
-  mainChart.options.scales.y.ticks.callback = v => Math.round(v).toLocaleString('es-MX');
+  mainChart.options.scales.y.ticks.callback = v => Number(v).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
   mainChart.update();
 }
 
@@ -4048,11 +5168,13 @@ function navigateTo(pageId) {
   if (target) target.classList.add('active');
   const titles = {
     dashboard: 'Dashboard <span>/ Vista general</span>',
+    analitica: 'Analíticas <span>/ Campañas</span>',
     configuracion: 'Configuración <span>/ Ajustes</span>'
   };
   document.getElementById('topbarTitle').innerHTML = titles[pageId] || pageId;
   document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-  const navMap = { dashboard: 'navDashboard', configuracion: 'navConfiguracion' };
+  const navMap = { dashboard: 'navDashboard', analitica: 'navAnalitica', configuracion: 'navConfiguracion' };
+  if (pageId === 'analitica') { syncAnaliticaSelectorLabels(); renderAnaliticaTable(); }
   const navEl = document.getElementById(navMap[pageId]);
   if (navEl) navEl.classList.add('active');
   document.querySelectorAll('.dropdown-panel').forEach(p => p.classList.remove('open'));
@@ -4089,6 +5211,10 @@ const hamburgerBtn = document.getElementById('hamburgerBtn');
 collapseBtn.addEventListener('click', () => {
   sidebar.classList.toggle('collapsed');
   collapseBtn.textContent = sidebar.classList.contains('collapsed') ? '›' : '‹';
+  // Esperar que termine la transición CSS (250ms) y redibujar el gráfico
+  setTimeout(() => {
+    if (typeof mainChart !== 'undefined' && mainChart) mainChart.resize();
+  }, 260);
 });
 
 hamburgerBtn.addEventListener('click', () => {
@@ -4102,6 +5228,29 @@ document.addEventListener('click', e => {
     sidebar.classList.remove('mobile-open');
   }
 });
+
+// ════════════════════════════════════════════════
+//  THEME TOGGLE
+// ════════════════════════════════════════════════
+function toggleTheme() {
+  const isLight = document.documentElement.dataset.theme === 'light';
+  document.documentElement.dataset.theme = isLight ? '' : 'light';
+  const label = document.getElementById('themeToggleLabel');
+  if (label) label.textContent = isLight ? 'Oscuro' : 'Claro';
+  try { localStorage.setItem('adpulse_theme', isLight ? 'dark' : 'light'); } catch(e) {}
+}
+
+// Restore saved preference
+(function() {
+  try {
+    const saved = localStorage.getItem('adpulse_theme');
+    if (saved === 'light') {
+      document.documentElement.dataset.theme = 'light';
+      const label = document.getElementById('themeToggleLabel');
+      if (label) label.textContent = 'Claro';
+    }
+  } catch(e) {}
+})();
 
 // ════════════════════════════════════════════════
 //  INIT
@@ -4175,7 +5324,8 @@ class MetaAdsAPI {
   }
 
   async getDailyInsights(days = 30, actId = null, sinceStr = null, untilStr = null) {
-    const acct = actId ? (actId.startsWith('act_') ? actId : 'act_' + actId) : this.adAccountId;
+    const acct = actId ? (actId.startsWith('act_') ? actId : 'act_' + actId) : null;
+    if (!acct) throw new Error('getDailyInsights requires a valid account ID');
     const fmt = d => d.toISOString().split('T')[0];
     let since_param, until_param;
     if (sinceStr && untilStr) {
@@ -4196,30 +5346,42 @@ class MetaAdsAPI {
     });
   }
 
-  async getCampaigns(actId = null) {
+  async getCampaigns(actId = null, since = null, until = null, useMaxPreset = false) {
     const acct = actId ? (actId.startsWith('act_') ? actId : 'act_' + actId) : this.adAccountId;
+    const insFields = 'spend,impressions,clicks,ctr,cpc,cpm,reach,frequency,actions,action_values,cost_per_action_type';
+    const timeClause = useMaxPreset
+      ? '.date_preset(maximum)'
+      : (since && until) ? `.time_range({"since":"${since}","until":"${until}"})` : '';
     return this.call(`${acct}/campaigns`, {
-      fields: 'name,status,insights{spend,impressions,clicks,ctr,cpc,actions,action_values}',
-      date_preset: 'last_30d',
-      limit: 20
+      fields: `name,effective_status,created_time,insights${timeClause}{${insFields}}`,
+      filtering: JSON.stringify([{field:'effective_status', operator:'NOT_IN', value:['DELETED','ARCHIVED']}]),
+      limit: 200
     });
   }
 
-  async getAdSets(actId = null) {
+  async getAdSets(actId = null, since = null, until = null, useMaxPreset = false) {
     const acct = actId ? (actId.startsWith('act_') ? actId : 'act_' + actId) : this.adAccountId;
+    const insFields = 'spend,impressions,clicks,ctr,cpc,cpm,reach,frequency,actions,action_values,cost_per_action_type';
+    const timeClause = useMaxPreset
+      ? '.date_preset(maximum)'
+      : (since && until) ? `.time_range({"since":"${since}","until":"${until}"})` : '';
     return this.call(`${acct}/adsets`, {
-      fields: 'name,status,insights{spend,impressions,clicks,ctr,cpc,actions,action_values}',
-      date_preset: 'last_30d',
-      limit: 20
+      fields: `id,campaign_id,name,effective_status,created_time,insights${timeClause}{${insFields}}`,
+      filtering: JSON.stringify([{field:'effective_status', operator:'NOT_IN', value:['DELETED','ARCHIVED']}]),
+      limit: 200
     });
   }
 
-  async getAds(actId = null) {
+  async getAds(actId = null, since = null, until = null, useMaxPreset = false) {
     const acct = actId ? (actId.startsWith('act_') ? actId : 'act_' + actId) : this.adAccountId;
+    const insFields = 'spend,impressions,clicks,ctr,cpc,cpm,reach,frequency,actions,action_values,cost_per_action_type';
+    const timeClause = useMaxPreset
+      ? '.date_preset(maximum)'
+      : (since && until) ? `.time_range({"since":"${since}","until":"${until}"})` : '';
     return this.call(`${acct}/ads`, {
-      fields: 'name,status,insights{spend,impressions,clicks,ctr,cpc,actions,action_values}',
-      date_preset: 'last_30d',
-      limit: 20
+      fields: `id,campaign_id,adset_id,name,effective_status,created_time,insights${timeClause}{${insFields}}`,
+      filtering: JSON.stringify([{field:'effective_status', operator:'NOT_IN', value:['DELETED','ARCHIVED']}]),
+      limit: 200
     });
   }
 
@@ -4228,11 +5390,19 @@ class MetaAdsAPI {
     return this.call('me/businesses', { fields: 'name,id', limit: 50 });
   }
 
-  // Fetch ad accounts owned by a business
+  // Fetch owned ad accounts of a business
   async getBusinessAdAccounts(bizId) {
     return this.call(`${bizId}/owned_ad_accounts`, {
       fields: 'name,account_id,currency,account_status',
-      limit: 50
+      limit: 200
+    });
+  }
+
+  // Fetch client ad accounts of a business
+  async getBusinessClientAdAccounts(bizId) {
+    return this.call(`${bizId}/client_ad_accounts`, {
+      fields: 'name,account_id,currency,account_status',
+      limit: 200
     });
   }
 
@@ -4328,15 +5498,22 @@ function metaMapTableRow(item) {
   const spend = parseFloat(ins.spend || 0);
   const rev = metaGetRevenue(ins.action_values);
   return {
+    id: item.id || null,
+    campaignId: item.campaign_id || null,
+    adsetId: item.adset_id || null,
     name: item.name,
-    status: metaMapStatus(item.status),
-    inv: Math.round(spend),
+    status: metaMapStatus(item.effective_status || item.status),
+    createdTime: item.created_time || null,
+    inv: parseFloat(spend.toFixed(2)),
     imp: parseInt(ins.impressions || 0),
     clics: parseInt(ins.clicks || 0),
     conv: metaGetConversions(ins.actions),
     ctr: parseFloat(ins.ctr || 0),
-    roas: spend > 0 ? parseFloat((rev / spend).toFixed(1)) : 0,
-    cpc: parseFloat(ins.cpc || 0)
+    cpm: parseFloat(ins.cpm || 0),
+    reach: parseInt(ins.reach || 0),
+    roas: spend > 0 ? parseFloat((rev / spend).toFixed(2)) : 0,
+    cpc: parseFloat(ins.cpc || 0),
+    _ins: ins
   };
 }
 
@@ -4378,6 +5555,14 @@ function setPlatformConnected(platform, connected, label) {
   if (dot)  { dot.className = 'status-dot ' + (connected ? 'connected' : 'disconnected'); dot.title = connected ? 'Conectado' : 'No conectado'; }
   if (!connected && document.getElementById(invId)) document.getElementById(invId).textContent = '$0';
   if (sub)  sub.textContent = connected ? (label || 'Conectado') : 'No conectado';
+
+  // Sidebar conexiones dot
+  const sidebarDotId    = { meta: 'sidebarDotMeta',    google: 'sidebarDotGoogle',    tiktok: 'sidebarDotTiktok'    }[platform];
+  const sidebarStatusId = { meta: 'sidebarStatusMeta', google: 'sidebarStatusGoogle', tiktok: 'sidebarStatusTiktok' }[platform];
+  const sidebarDot    = document.getElementById(sidebarDotId);
+  const sidebarStatus = document.getElementById(sidebarStatusId);
+  if (sidebarDot)    sidebarDot.className    = 'platform-dot ' + (connected ? 'connected' : 'disconnected');
+  if (sidebarStatus) sidebarStatus.textContent = connected ? 'OK' : 'Sin conectar';
 
   // Integrations panel dot
   const dotIntgId = { meta: 'dotMetaIntg', google: 'dotGoogleIntg', tiktok: 'dotTiktokIntg' }[platform];
@@ -4474,6 +5659,7 @@ async function connectMetaAds(e) {
     localStorage.setItem('metaAdsCreds', JSON.stringify({ token, appId, appSecret }));
     metaAPI = api;
     metaAPI._spendCache = {};
+    metaAPI._userName = user.name;
 
     setMetaConnectedUI(true, user.name, null);
     showToast('success', '', 'Meta Ads conectado — cargando portafolios...');
@@ -4562,35 +5748,55 @@ async function loadMetaPortfoliosAndAccounts() {
   try {
     let newPortfolios = [];
 
-    // Try to get Business Manager portfolios first
+    // ── 1. Obtener Business Managers ────────────────────────
     let bizList = [];
     try {
       const bizRes = await metaAPI.getBusinesses();
       bizList = bizRes.data || [];
-    } catch(_) { /* no business manager access */ }
+    } catch(_) {}
 
+    // ── 2. Por cada BM traer owned + client ad accounts ─────
     if (bizList.length > 0) {
-      // Fetch ad accounts for each business in parallel
-      const results = await Promise.allSettled(
-        bizList.map(biz => metaAPI.getBusinessAdAccounts(biz.id))
+      const allResults = await Promise.allSettled(
+        bizList.flatMap(biz => [
+          metaAPI.getBusinessAdAccounts(biz.id),
+          metaAPI.getBusinessClientAdAccounts(biz.id)
+        ])
       );
+
       bizList.forEach((biz, i) => {
-        const res = results[i];
-        if (res.status === 'rejected') return;
-        const accounts = (res.value.data || [])
-          .filter(a => a.account_status !== 2) // skip disabled
-          .map(a => ({
-            id: 'act_' + (a.account_id || a.id),
-            name: a.name,
-            platform: 'meta',
-            isReal: true,
-            daily: {}
-          }));
+        const ownedRes  = allResults[i * 2];
+        const clientRes = allResults[i * 2 + 1];
+
+        const mapAccount = a => ({
+          id: 'act_' + (a.account_id || a.id),
+          name: a.name,
+          platform: 'meta',
+          isReal: true,
+          daily: {}
+        });
+
+        const owned  = ownedRes.status  === 'fulfilled' ? (ownedRes.value.data  || []) : [];
+        const client = clientRes.status === 'fulfilled' ? (clientRes.value.data || []) : [];
+
+        // Merge, deduplicate by account id, skip disabled (status 2)
+        const seen = new Set();
+        const accounts = [...owned, ...client]
+          .filter(a => a.account_status !== 2)
+          .filter(a => {
+            const key = a.account_id || a.id;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          })
+          .map(mapAccount);
+
+        // Incluir el portafolio aunque no tenga cuentas (puede tenerlas luego)
         newPortfolios.push({ id: 'biz_' + biz.id, name: biz.name, accounts });
       });
     }
 
-    // Fallback: personal ad accounts (no BM)
+    // ── 3. Fallback: cuentas personales (sin Business Manager) ─
     if (newPortfolios.length === 0) {
       try {
         const acctRes = await metaAPI.getUserAdAccounts();
@@ -4604,24 +5810,15 @@ async function loadMetaPortfoliosAndAccounts() {
             daily: {}
           }));
         if (accounts.length > 0) {
-          newPortfolios.push({ id: 'personal', name: 'Mis Cuentas', accounts });
+          const personalName = metaAPI._userName || 'Cuentas personales';
+          newPortfolios.push({ id: 'personal', name: personalName, accounts });
         }
       } catch(_) {}
     }
 
     if (newPortfolios.length === 0) {
-      // At minimum show the single connected account
-      newPortfolios = [{
-        id: 'personal',
-        name: 'Meta Ads',
-        accounts: [{
-          id: metaAPI.adAccountId,
-          name: metaAPI.adAccountId,
-          platform: 'meta',
-          isReal: true,
-          daily: {}
-        }]
-      }];
+      // No portfolios or accounts found — show empty state
+      showToast('warning', '⚠️', 'No se encontraron portafolios ni cuentas publicitarias asociadas a este token.');
     }
 
     // Replace mock/demo portfolios with real ones (keep non-meta platforms if any)
@@ -4662,6 +5859,7 @@ async function loadMetaPortfoliosAndAccounts() {
 
     metaAPI.validateAndGetAccount()
       .then(({ user }) => {
+        metaAPI._userName = user.name;
         setMetaConnectedUI(true, user.name, null);
         loadMetaPortfoliosAndAccounts();
       })
